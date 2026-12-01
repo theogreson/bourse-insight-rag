@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img"
+    aria-labelledby="title desc">
+    <title id="title">Institutional context of Bourse de Casablanca</title>
+    <desc id="desc">Timeline and activity areas of the Casablanca Stock Exchange based on official
+        public pages.</desc>
+    <defs>
+        <linearGradient id="bg" x1="0" x2="1">
+            <stop stop-color="#f7fafc" />
+            <stop offset="1" stop-color="#eaf2f6" />
+        </linearGradient>
+        <filter id="shadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#16324a" flood-opacity=".14" />
+        </filter>
+        <style>.t,.s,.h,.p,.small{font-family:Arial,Helvetica,sans-serif}.t{font-size:34px;font-weight:700;fill:#102a43}.s{font-size:15px;font-weight:700;letter-spacing:1.2px;fill:#1f5d7a}.h{font-size:19px;font-weight:700;fill:#102a43}.p{font-size:14px;fill:#486581}.small{font-size:12px;fill:#526d82}.card{fill:#fff;stroke:#8fb4c9;stroke-width:2;rx:12;filter:url(#shadow)}.blue{fill:#e8f2ff;stroke:#3b82c4}.teal{fill:#e4f6f2;stroke:#159b8d}.gold{fill:#fff3d6;stroke:#d99517}.line{stroke:#365b73;stroke-width:3;fill:none}</style>
+    </defs>
+    <rect width="1400" height="820" fill="url(#bg)" />
+    <text x="55" y="55" class="t">Bourse de Casablanca — repères institutionnels</text>
+    <text x="55" y="84" class="s">ORGANISME D'ACCUEIL · MARCHÉ DE CAPITAUX · TRANSFORMATION</text>
+    <rect x="55" y="125" width="1290" height="245" fill="#ffffff66" stroke="#8fb4c9"
+        stroke-width="2" stroke-dasharray="8 5" rx="14" />
+    <text x="80" y="153" class="s">HISTOIRE PUBLIQUEMENT DOCUMENTÉE</text>
+    <line x1="145" y1="260" x2="1240" y2="260" class="line" />
+    <circle cx="180" cy="260" r="13" fill="#3b82c4" />
+    <circle cx="455" cy="260" r="13" fill="#3b82c4" />
+    <circle cx="730" cy="260" r="13" fill="#159b8d" />
+    <circle cx="1005" cy="260" r="13" fill="#159b8d" />
+    <circle cx="1240" cy="260" r="13" fill="#d99517" />
+    <text x="180" y="215" text-anchor="middle" class="h">1929</text>
+    <text x="180" y="303" text-anchor="middle" class="p">Origines de la</text>
+    <text x="180" y="324" text-anchor="middle" class="p">Bourse de Casablanca</text>
+    <text x="455" y="215" text-anchor="middle" class="h">1948</text>
+    <text x="455" y="303" text-anchor="middle" class="p">Évolution du cadre</text>
+    <text x="455" y="324" text-anchor="middle" class="p">de cotation</text>
+    <text x="730" y="215" text-anchor="middle" class="h">1967</text>
+    <text x="730" y="303" text-anchor="middle" class="p">Institutionnalisation</text>
+    <text x="730" y="324" text-anchor="middle" class="p">de l'établissement</text>
+    <text x="1005" y="215" text-anchor="middle" class="h">1993+</text>
+    <text x="1005" y="303" text-anchor="middle" class="p">Réformes et modernisation</text>
+    <text x="1005" y="324" text-anchor="middle" class="p">du marché</text>
+    <text x="1240" y="215" text-anchor="middle" class="h">2016+</text>
+    <text x="1240" y="303" text-anchor="middle" class="p">Transformation et</text>
+    <text x="1240" y="324" text-anchor="middle" class="p">innovation continues</text>
+
+    <text x="55" y="425" class="s">ACTIVITÉS ET SERVICES</text>
+    <rect x="55" y="450" width="300" height="170" class="card blue" />
+    <text x="205" y="490" text-anchor="middle" class="h">Infrastructures de marché</text>
+    <text x="205" y="525" text-anchor="middle" class="p">marché boursier</text>
+    <text x="205" y="550" text-anchor="middle" class="p">marché à terme</text>
+    <text x="205" y="575" text-anchor="middle" class="p">chambre de compensation</text>
+    <rect x="385" y="450" width="300" height="170" class="card teal" />
+    <text x="535" y="490" text-anchor="middle" class="h">Émetteurs</text>
+    <text x="535" y="525" text-anchor="middle" class="p">financement par le marché</text>
+    <text x="535" y="550" text-anchor="middle" class="p">introductions en bourse</text>
+    <text x="535" y="575" text-anchor="middle" class="p">publications financières</text>
+    <rect x="715" y="450" width="300" height="170" class="card gold" />
+    <text x="865" y="490" text-anchor="middle" class="h">Investisseurs</text>
+    <text x="865" y="525" text-anchor="middle" class="p">données de marché</text>
+    <text x="865" y="550" text-anchor="middle" class="p">éducation financière</text>
+    <text x="865" y="575" text-anchor="middle" class="p">information et suivi</text>
+    <rect x="1045" y="450" width="300" height="170" class="card blue" />
+    <text x="1195" y="490" text-anchor="middle" class="h">Transformation</text>
+    <text x="1195" y="525" text-anchor="middle" class="p">innovation produits/services</text>
+    <text x="1195" y="550" text-anchor="middle" class="p">infrastructures modernes</text>
+    <text x="1195" y="575" text-anchor="middle" class="p">rayonnement régional</text>
+    <rect x="180" y="680" width="1040" height="65" rx="12" fill="#102a43" />
+    <text x="700" y="708" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="17" fill="#d9eaf7">Le projet Intelligence Hub s'inscrit dans cette logique de
+        modernisation par la donnée.</text>
+    <text x="700" y="731" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="14" fill="#d9eaf7">Sources : pages publiques « Notre histoire », « Nos activités
+        » et « Notre stratégie » de la Bourse de Casablanca.</text>
+</svg>

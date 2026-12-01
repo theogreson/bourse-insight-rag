@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Casablanca Intelligence — Administration</title>
+    <link rel="stylesheet" href="/static/theme.css">
+    <style>
+        :root {
+            --navy: #062b5a;
+            --blue: #1769d1;
+            --ink: #13213a;
+            --muted: #66758c;
+            --line: #e4eaf2;
+            --bg: #f5f7fb;
+            --card: #fff;
+            --gold: #b78316;
+            --green: #168456;
+            --danger: #ba3e47;
+            --shadow: 0 15px 38px #13213a12
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            color: var(--ink);
+            background: var(--bg);
+            font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .layout {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr)
+        }
+
+        .side {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 28px 18px;
+            color: #d9e5f5;
+            background: radial-gradient(circle at 10% 0, #145ba1, transparent 32%), var(--navy);
+            display: flex;
+            flex-direction: column
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 28px;
+            border-bottom: 1px solid #ffffff22
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            border-radius: 11px;
+            background: #fff;
+            padding: 4px
+        }
+
+        .brand small {
+            display: block;
+            color: #96b8df;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .13em;
+            text-transform: uppercase
+        }
+
+        .brand strong {
+            color: #fff;
+            font-size: 15px
+        }
+
+        .nav-label {
+            margin: 28px 10px 9px;
+            color: #8daed3;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-height: 45px;
+            padding: 0 12px;
+            margin: 3px 0;
+            border-radius: 10px;
+            color: #c8d9ed;
+            text-decoration: none;
+            font-weight: 650
+        }
+
+        .nav:hover {
+            background: #ffffff14;
+            color: #fff
+        }
+
+        .nav.active {
+            color: #fff;
+            background: #ffffff24;
+            box-shadow: inset 3px 0 #dfad44
+        }
+
+        .ico {
+            width: 19px;
+            text-align: center;
+            font-size: 16px
+        }
+
+        .side-footer {
+            margin-top: auto;
+            padding: 18px 10px 0;
+            border-top: 1px solid #ffffff22;
+            color: #91afd0;
+            font-size: 11px;
+            line-height: 1.6
+        }
+
+        .main {
+            min-width: 0;
+            padding: 0 38px 36px
+        }
+
+        .top {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .crumb {
+            display: flex;
+            gap: 9px;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .crumb b {
+            color: var(--ink)
+        }
+
+        .content {
+            max-width: 1180px;
+            margin: auto;
+            padding-top: 34px
+        }
+
+        .heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px
+        }
+
+        .heading-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .eyebrow {
+            margin: 0 0 7px;
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: .13em;
+            text-transform: uppercase
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 31px;
+            letter-spacing: -.045em
+        }
+
+        .heading p {
+            margin: 7px 0 0;
+            color: var(--muted)
+        }
+
+        .primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 15px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 750;
+            box-shadow: 0 7px 15px #1769d12e
+        }
+
+        .primary:hover:not(:disabled) {
+            background: var(--navy)
+        }
+
+        .primary:disabled {
+            cursor: wait;
+            opacity: .65
+        }
+
+        #reindexBtn:before {
+            content: "↻";
+            margin-right: 2px;
+            font-size: 16px;
+            line-height: 0
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 25px
+        }
+
+        .stat {
+            min-height: 115px;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: var(--card);
+            box-shadow: var(--shadow)
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 650
+        }
+
+        .stat-value {
+            margin-top: 8px;
+            font-size: 29px;
+            font-weight: 790;
+            letter-spacing: -.04em
+        }
+
+        .stat-detail {
+            margin-top: 4px;
+            color: #8290a2;
+            font-size: 11px
+        }
+
+        .blue .stat-value {
+            color: var(--blue)
+        }
+
+        .green .stat-value {
+            color: var(--green)
+        }
+
+        .gold .stat-value {
+            color: var(--gold)
+        }
+
+        .panel {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--card);
+            box-shadow: var(--shadow)
+        }
+
+        .panel-head {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .panel-head h2 {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: -.02em
+        }
+
+        .panel-head span {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .table-wrap {
+            overflow-x: auto
+        }
+
+        .docs {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 710px
+        }
+
+        .docs th {
+            padding: 11px 20px;
+            color: #758398;
+            background: #fafbfd;
+            text-align: left;
+            font-size: 10px;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .docs td {
+            padding: 14px 20px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+            vertical-align: middle
+        }
+
+        .doc-name {
+            max-width: 330px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-weight: 720
+        }
+
+        .status {
+            display: inline-flex;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 750
+        }
+
+        .ok {
+            color: #177349;
+            background: #ebf8f0
+        }
+
+        .failed {
+            color: #a22d36;
+            background: #fff0f1
+        }
+
+        .pending {
+            color: #876513;
+            background: #fff8e8
+        }
+
+        .graph {
+            color: #39756e;
+            font-size: 12px
+        }
+
+        .actions {
+            white-space: nowrap
+        }
+
+        .action {
+            margin-left: 5px;
+            padding: 6px 9px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fff;
+            color: #45617e;
+            font-size: 11px;
+            font-weight: 700
+        }
+
+        .action:first-child:before {
+            content: "▤";
+            margin-right: 5px
+        }
+
+        .action.delete:before {
+            content: "×";
+            margin-right: 5px;
+            font-size: 14px
+        }
+
+        .action:hover {
+            border-color: #a7c6eb;
+            color: var(--blue)
+        }
+
+        .action.delete:hover {
+            border-color: #efbfc3;
+            color: var(--danger);
+            background: #fff8f8
+        }
+
+        .summary-row td {
+            padding: 0;
+            border-top: 0
+        }
+
+        .summary {
+            margin: 0 20px 15px;
+            padding: 13px 15px;
+            border-left: 3px solid var(--blue);
+            border-radius: 5px 9px 9px 5px;
+            background: #f5f9ff;
+            color: #344961;
+            font-size: 12px;
+            white-space: pre-wrap
+        }
+
+        .empty {
+            padding: 45px 20px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            max-width: 360px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            background: var(--ink);
+            color: #fff;
+            box-shadow: 0 12px 30px #0003;
+            font-size: 12px;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: .2s
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .toast.error {
+            background: #a42e38
+        }
+
+        .mobile {
+            display: none
+        }
+
+        .vh {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0)
+        }
+
+        @media(max-width:800px) {
+            .layout {
+                display: block
+            }
+
+            .side {
+                display: none
+            }
+
+            .main {
+                padding: 0 16px 25px
+            }
+
+            .top {
+                height: 64px
+            }
+
+            .mobile {
+                display: block;
+                color: var(--navy);
+                font-size: 11px;
+                font-weight: 850;
+                letter-spacing: .1em
+            }
+
+            .content {
+                padding-top: 22px
+            }
+
+            .heading {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .stat {
+                min-height: 100px;
+                padding: 14px
+            }
+
+            .stat-value {
+                font-size: 25px
+            }
+
+            .toast {
+                right: 16px;
+                left: 16px;
+                bottom: 16px;
+                max-width: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="side" aria-label="Navigation principale">
+            <div class="brand"><img src="/static/logo_bourse.png" alt="Bourse de Casablanca">
+                <div><small>Bourse de Casablanca</small><strong>Intelligence Hub</strong></div>
+            </div>
+            <p class="nav-label">Espace de travail</p><a class="nav" href="/chat"><span
+                    class="ico">◈</span>Assistant</a><a class="nav active" href="/dashboard"><span
+                    class="ico">▦</span>Administration</a>
+            <p class="nav-label">Raccourcis</p><a class="nav" href="/docs"><span class="ico">?</span>Documentation
+                API</a>
+            <div class="side-footer">Usage interne uniquement.<br>Gérez les contenus indexés et leurs statuts.<br><a
+                    class="nav" href="/logout">Se déconnecter</a></div>
+        </aside>
+        <main class="main">
+            <header class="top">
+                <div><span class="mobile">CASABLANCA INTELLIGENCE</span>
+                    <div class="crumb"><span>Accueil</span><span>›</span><b>Administration</b></div>
+                </div>
+            </header>
+            <div class="content">
+                <section class="heading">
+                    <div>
+                        <p class="eyebrow">Opérations de connaissance</p>
+                        <h1>Centre d'administration</h1>
+                        <p>Supervisez les documents, l'indexation et le graphe de connaissances.</p>
+                    </div>
+                    <div class="heading-actions"><a class="primary" href="/admin/upload-ui">Importer un PDF</a><button
+                            class="primary" id="reindexBtn" type="button"
+                            title="Relancer l'indexation de tous les documents">Relancer l'indexation</button></div>
+                </section>
+                <section class="stats" id="stats" aria-label="Statistiques d'indexation"></section>
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Documents indexés</h2><span id="documentsSubtitle">Chargement des documents…</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="docs">
+                            <thead>
+                                <tr>
+                                    <th>Document</th>
+                                    <th>Statut</th>
+                                    <th>Extraits</th>
+                                    <th>OCR</th>
+                                    <th>Graphe</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="docsBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+        const stats = document.getElementById('stats'), body = document.getElementById('docsBody'), subtitle = document.getElementById('documentsSubtitle'), reindex = document.getElementById('reindexBtn'), toast = document.getElementById('toast'); let toastTimer; const el = (tag, cls, value) => { const n = document.createElement(tag); n.className = cls || ''; if (value !== undefined) n.innerText = value; return n }; function notify(message, error = false) { toast.innerText = message; toast.className = 'toast show' + (error ? ' error' : ''); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.className = 'toast', 3500) } function stat(value, label, detail, tone) { const card = el('article', 'stat ' + tone); card.append(el('div', 'stat-label', label), el('div', 'stat-value', String(value)), el('div', 'stat-detail', detail)); return card } async function loadStats() { try { const r = await fetch('/admin/stats'); if (!r.ok) throw Error(); const s = await r.json(); stats.replaceChildren(stat(s.total_documents, 'Documents indexés', 'contenus disponibles', 'blue'), stat(s.total_chunks, 'Extraits vectoriels', 'unités recherchables', 'blue'), stat(s.ocr_pages_used, 'Pages lues par OCR', 'texte issu de scans', 'gold'), stat(s.graph_entities, 'Entités du graphe', 'explorer les contenus liés', 'green'), stat(s.graph_relations, 'Relations du graphe', 'liens structurés', 'green'), stat(s.failed_documents.length, 'Échecs à traiter', 'documents à vérifier', s.failed_documents.length ? 'gold' : 'green')) } catch (_) { notify('Impossible de charger les statistiques.', true) } } function cell(row, content, cls = '') { const td = el('td', cls); typeof content === 'string' || typeof content === 'number' ? td.innerText = content : td.append(content); row.append(td) } function status(info) { return info.status === 'indexed' ? ['Indexé', 'ok'] : info.status === 'failed' ? ['À vérifier', 'failed'] : [info.status || 'Inconnu', 'pending'] } function graph(info) { return info.graph_status === 'ok' ? (info.graph_entities || 0) + ' entités · ' + (info.graph_relations || 0) + ' liens' : info.graph_status === 'unavailable' ? 'Indisponible' : info.graph_status || '—' } function render(docs) { body.replaceChildren(); const entries = Object.entries(docs); subtitle.innerText = entries.length + (entries.length > 1 ? ' documents disponibles' : ' document disponible'); if (!entries.length) { const row = document.createElement('tr'), td = el('td', 'empty', 'Aucun document indexé pour le moment.'); td.colSpan = 6; row.append(td); body.append(row); return } entries.sort((a, b) => (b[1].indexed_at || '').localeCompare(a[1].indexed_at || '')); entries.forEach(([name, info]) => { const row = document.createElement('tr'); cell(row, el('div', 'doc-name', name)); const [label, kind] = status(info); cell(row, el('span', 'status ' + kind, label)); cell(row, String(info.chunks ?? 0)); cell(row, String(info.ocr_pages ?? 0)); cell(row, graph(info), 'graph'); const actions = el('div', 'actions'), sum = el('button', 'action', 'Résumer'), del = el('button', 'action delete', 'Supprimer'); sum.type = del.type = 'button'; sum.title = 'Générer un résumé du document'; del.title = 'Supprimer le document de l’index'; sum.addEventListener('click', () => summarize(name, row, sum)); del.addEventListener('click', () => remove(name)); actions.append(sum, del); cell(row, actions); body.append(row) }) } async function loadDocs() { try { const r = await fetch('/admin/documents'); if (!r.ok) throw Error(); render(await r.json()) } catch (_) { subtitle.innerText = 'Erreur de chargement'; notify('Impossible de charger la liste des documents.', true) } } async function remove(name) { if (!confirm('Supprimer « ' + name + ' » de l’index ?')) return; try { const r = await fetch('/admin/documents/' + encodeURIComponent(name), { method: 'DELETE' }); if (!r.ok) throw Error(); notify('Document supprimé de l’index.'); await Promise.all([loadStats(), loadDocs()]) } catch (_) { notify('La suppression a échoué.', true) } } async function summarize(name, row, button) { const existing = row.nextElementSibling; if (existing && existing.classList.contains('summary-row')) { existing.remove(); return } button.disabled = true; const original = button.innerText; button.innerText = 'Analyse…'; try { const r = await fetch('/summarize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ document_name: name }) }), data = await r.json(), summaryRow = document.createElement('tr'), td = document.createElement('td'); summaryRow.className = 'summary-row'; td.colSpan = 6; td.append(el('div', 'summary', r.ok ? data.summary : 'Erreur : ' + (data.detail || 'résumé indisponible'))); summaryRow.append(td); row.after(summaryRow) } catch (_) { notify('Le résumé est indisponible.', true) } finally { button.disabled = false; button.innerText = original } } reindex.addEventListener('click', async () => { reindex.disabled = true; const original = reindex.innerText; reindex.innerText = 'Indexation en cours…'; try { const r = await fetch('/admin/reindex', { method: 'POST' }); if (!r.ok) throw Error(); const data = await r.json(); notify(data.documents_processed + ' document(s) traité(s) · ' + data.chunks_indexed + ' extraits indexés'); await Promise.all([loadStats(), loadDocs()]) } catch (_) { notify('La réindexation a échoué.', true) } finally { reindex.disabled = false; reindex.innerText = original } }); loadStats(); loadDocs();
+    </script>
+</body>
+
+</html>

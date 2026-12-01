@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img"
+    aria-labelledby="title desc">
+    <title id="title">Project context of the Digital Services and Innovation department</title>
+    <desc id="desc">Non-official project-context diagram connecting digital services and innovation
+        responsibilities to the Intelligence Hub project.</desc>
+    <defs>
+        <linearGradient id="bg" x1="0" x2="1">
+            <stop stop-color="#f7fafc" />
+            <stop offset="1" stop-color="#eaf2f6" />
+        </linearGradient>
+        <filter id="shadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#16324a" flood-opacity=".14" />
+        </filter>
+        <marker id="arrow" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
+            <path d="M0 0L11 5.5L0 11Z" fill="#365b73" />
+        </marker>
+        <style>.t,.s,.h,.p,.small,.tag{font-family:Arial,Helvetica,sans-serif}.t{font-size:34px;font-weight:700;fill:#102a43}.s{font-size:15px;font-weight:700;letter-spacing:1.2px;fill:#1f5d7a}.h{font-size:19px;font-weight:700;fill:#102a43}.p{font-size:14px;fill:#486581}.small{font-size:12px;fill:#526d82}.tag{font-size:12px;font-style:italic;fill:#526d82}.panel{fill:#ffffff66;stroke:#8fb4c9;stroke-width:2;stroke-dasharray:8 5;rx:14}.card{fill:#fff;stroke:#8fb4c9;stroke-width:2;rx:12;filter:url(#shadow)}.teal{fill:#e4f6f2;stroke:#159b8d}.blue{fill:#e8f2ff;stroke:#3b82c4}.gold{fill:#fff3d6;stroke:#d99517}.line{fill:none;stroke:#365b73;stroke-width:2.8;marker-end:url(#arrow)}</style>
+    </defs>
+    <rect width="1400" height="820" fill="url(#bg)" />
+    <text x="55" y="55" class="t">Département Services Digitaux &amp; Innovations</text>
+    <text x="55" y="84" class="s">CONTEXTE DU PROJET — VUE FONCTIONNELLE, NON-OFFICIELLE</text>
+    <rect x="55" y="125" width="1290" height="560" class="panel" />
+    <text x="80" y="153" class="s">ENVIRONNEMENT DE TRANSFORMATION NUMÉRIQUE</text>
+    <rect x="490" y="205" width="420" height="120" class="card teal" />
+    <text x="700" y="240" text-anchor="middle" class="tag">&lt;&lt;department context&gt;&gt;</text>
+    <text x="700" y="270" text-anchor="middle" class="h">Services Digitaux &amp; Innovations</text>
+    <text x="700" y="298" text-anchor="middle" class="p">interface entre besoins métier, données et
+        solutions numériques</text>
+    <rect x="120" y="205" width="260" height="120" class="card blue" />
+    <text x="250" y="240" text-anchor="middle" class="h">Besoins métier</text>
+    <text x="250" y="270" text-anchor="middle" class="p">accès à l'information</text>
+    <text x="250" y="296" text-anchor="middle" class="p">processus et supervision</text>
+    <rect x="1020" y="205" width="260" height="120" class="card gold" />
+    <text x="1150" y="240" text-anchor="middle" class="h">Innovation &amp; données</text>
+    <text x="1150" y="270" text-anchor="middle" class="p">modernisation des services</text>
+    <text x="1150" y="296" text-anchor="middle" class="p">expérimentation responsable</text>
+    <path d="M380 265H490" class="line" />
+    <path d="M910 265H1020" class="line" />
+    <rect x="120" y="430" width="260" height="130" class="card blue" />
+    <text x="250" y="465" text-anchor="middle" class="h">Connaissance interne</text>
+    <text x="250" y="495" text-anchor="middle" class="p">rapports et documents</text>
+    <text x="250" y="521" text-anchor="middle" class="p">recherche et traçabilité</text>
+    <text x="250" y="545" text-anchor="middle" class="small">corpus hétérogène</text>
+    <rect x="490" y="410" width="420" height="170" class="card teal" />
+    <text x="700" y="450" text-anchor="middle" class="tag">&lt;&lt;project&gt;&gt;</text>
+    <text x="700" y="480" text-anchor="middle" class="h">Intelligence Hub</text>
+    <text x="700" y="510" text-anchor="middle" class="p">ingestion · OCR · RAG hybride</text>
+    <text x="700" y="536" text-anchor="middle" class="p">Neo4j · mémoire · administration</text>
+    <text x="700" y="562" text-anchor="middle" class="small">prototype réalisé pendant le stage</text>
+    <rect x="1020" y="430" width="260" height="130" class="card gold" />
+    <text x="1150" y="465" text-anchor="middle" class="h">Usages attendus</text>
+    <text x="1150" y="495" text-anchor="middle" class="p">questions documentaires</text>
+    <text x="1150" y="521" text-anchor="middle" class="p">synthèses et relations</text>
+    <text x="1150" y="545" text-anchor="middle" class="small">sources conservées</text>
+    <path d="M250 325V395H490V450" class="line" />
+    <path d="M700 325V410" class="line" />
+    <path d="M910 495H1020" class="line" />
+    <rect x="170" y="720" width="1060" height="55" rx="12" fill="#102a43" />
+    <text x="700" y="753" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="15" fill="#d9eaf7">Cette figure décrit le contexte du projet et non
+        l'organigramme officiel ni les responsabilités confidentielles du département.</text>
+</svg>

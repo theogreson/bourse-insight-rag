@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-labelledby="title desc">
+  <title id="title">Terminal evidence of retrieval evaluation</title>
+  <desc id="desc">Screenshot-style evidence block showing the benchmark command, corpus size, retrieval metrics, and passing tests.</desc>
+  <defs><filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#08141f" flood-opacity=".22"/></filter><style>.mono{font-family:Consolas,"Courier New",monospace}.title{font:700 32px Arial,Helvetica,sans-serif;fill:#102a43}.sub{font:16px Arial,Helvetica,sans-serif;fill:#486581}.prompt{font:16px Consolas,"Courier New",monospace;fill:#79d6b5}.out{font:17px Consolas,"Courier New",monospace;fill:#e5edf3}.metric{font:700 18px Consolas,"Courier New",monospace;fill:#f4c56e}.pass{font:700 18px Consolas,"Courier New",monospace;fill:#7de2a6}</style></defs>
+  <rect width="1500" height="760" fill="#f7fafc"/>
+  <text x="60" y="58" class="title">Preuve d'exécution — évaluation du retrieval</text>
+  <text x="60" y="88" class="sub">Sortie conservée du benchmark reproductible et de la suite de tests</text>
+  <rect x="60" y="125" width="1380" height="555" rx="12" fill="#101b24" filter="url(#shadow)"/>
+  <rect x="60" y="125" width="1380" height="46" rx="12" fill="#1b2a36"/>
+  <circle cx="88" cy="148" r="7" fill="#ef746c"/><circle cx="112" cy="148" r="7" fill="#f2c14e"/><circle cx="136" cy="148" r="7" fill="#61c58a"/><text x="175" y="154" class="out" fill="#9bb0be">PowerShell — evaluation run</text>
+  <text x="92" y="215" class="prompt">PS&gt; python -m app.evaluation.retrieval_eval data/evaluation/gold_questions.jsonl --top-k 5</text>
+  <text x="92" y="258" class="out">Corpus: 27 documents / 598 native-text chunks</text>
+  <text x="92" y="290" class="out">Dataset: 5 questions (4 answerable, 1 negative)</text>
+  <text x="92" y="344" class="metric">Document hit@1:        50%</text>
+  <text x="92" y="376" class="metric">Document hit@5:        50%</text>
+  <text x="92" y="408" class="metric">Page hit@5:             25%</text>
+  <text x="92" y="440" class="metric">MRR:                    0.5</text>
+  <text x="92" y="472" class="metric">Answer-anchor support:  25%</text>
+  <text x="92" y="504" class="metric">Negative gold absence:  100%</text>
+  <text x="92" y="558" class="prompt">PS&gt; python -m pytest -q</text>
+  <text x="92" y="610" class="pass">74 passed in 33.36s</text>
+  <text x="92" y="650" class="out">Exit code: 0</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img"
+    aria-labelledby="title desc">
+    <title id="title">UML activity workflow for document ingestion</title>
+    <desc id="desc">Document ingestion activity flow with validation, parsing, OCR decision,
+        chunking, embeddings and storage.</desc>
+    <defs>
+        <linearGradient id="bg" x1="0" x2="1">
+            <stop stop-color="#f7fafc" />
+            <stop offset="1" stop-color="#eaf2f6" />
+        </linearGradient>
+        <filter id="shadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#16324a" flood-opacity=".14" />
+        </filter>
+        <marker id="a" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
+            <path d="M0 0L11 5.5L0 11Z" fill="#365b73" />
+        </marker>
+        <style>.t,.s,.st,.h,.p,.n{font-family:Arial,Helvetica,sans-serif}.t{font-size:34px;font-weight:700;fill:#102a43}.s{font-size:15px;font-weight:700;letter-spacing:1.2px;fill:#1f5d7a}.st{font-size:12px;font-style:italic;fill:#517087}.h{font-size:18px;font-weight:700;fill:#102a43}.p{font-size:14px;fill:#486581}.n{font-size:13px;fill:#526d82}.box{fill:#fff;stroke:#3b82c4;stroke-width:2;rx:10;filter:url(#shadow)}.control{fill:#e4f6f2;stroke:#159b8d}.decision{fill:#fff3d6;stroke:#d99517}.db{fill:#fff3d6;stroke:#d99517}.line{fill:none;stroke:#365b73;stroke-width:2.5;marker-end:url(#a)}.dash{fill:none;stroke:#147d79;stroke-width:2.5;stroke-dasharray:8 6;marker-end:url(#a)}.label{font:12px Arial,Helvetica,sans-serif;fill:#31586f}</style>
+    </defs>
+    <rect width="1600" height="820" fill="url(#bg)" />
+    <text x="60" y="55" class="t">Workflow d'ingestion — UML activity view</text>
+    <text x="60" y="84" class="s">PRÉPARER LE CORPUS POUR LA RECHERCHE ET CONSERVER LA PROVENANCE</text>
+    <rect x="60" y="125" width="1480" height="510" fill="#ffffff66" stroke="#8fb4c9"
+        stroke-width="2" stroke-dasharray="8 5" rx="14" />
+    <text x="82" y="151" class="s">&lt;&lt;activity&gt;&gt; INGESTION DOCUMENTAIRE</text>
+    <circle cx="130" cy="300" r="18" fill="#102a43" />
+    <text x="165" y="306" class="n">déclenchement</text>
+    <rect x="300" y="250" width="190" height="100" class="box" />
+    <text x="395" y="280" text-anchor="middle" class="st">&lt;&lt;input&gt;&gt;</text>
+    <text x="395" y="306" text-anchor="middle" class="h">Fichier</text>
+    <text x="395" y="331" text-anchor="middle" class="p">PDF · DOCX · XLSX · image</text>
+    <rect x="590" y="250" width="190" height="100" class="control" />
+    <text x="685" y="280" text-anchor="middle" class="st">&lt;&lt;component&gt;&gt;</text>
+    <text x="685" y="306" text-anchor="middle" class="h">Parser</text>
+    <text x="685" y="331" text-anchor="middle" class="p">texte + métadonnées</text>
+    <polygon points="965,245 1060,300 965,355 870,300" class="decision" />
+    <text x="965" y="292" text-anchor="middle" class="st">&lt;&lt;decision&gt;&gt;</text>
+    <text x="965" y="314" text-anchor="middle" class="h">OCR ?</text>
+    <rect x="1140" y="175" width="205" height="100" class="control" />
+    <text x="1242" y="205" text-anchor="middle" class="st">&lt;&lt;service&gt;&gt;</text>
+    <text x="1242" y="231" text-anchor="middle" class="h">Tesseract</text>
+    <text x="1242" y="256" text-anchor="middle" class="p">scan / page visuelle</text>
+    <rect x="1140" y="355" width="205" height="100" class="control" />
+    <text x="1242" y="385" text-anchor="middle" class="st">&lt;&lt;component&gt;&gt;</text>
+    <text x="1242" y="411" text-anchor="middle" class="h">Chunker</text>
+    <text x="1242" y="436" text-anchor="middle" class="p">800 mots · overlap 100</text>
+    <rect x="890" y="500" width="205" height="100" class="control" />
+    <text x="992" y="530" text-anchor="middle" class="st">&lt;&lt;component&gt;&gt;</text>
+    <text x="992" y="556" text-anchor="middle" class="h">Embedder</text>
+    <text x="992" y="581" text-anchor="middle" class="p">vecteur 384D normalisé</text>
+    <rect x="1160" y="500" width="180" height="100" class="db" />
+    <text x="1250" y="530" text-anchor="middle" class="st">&lt;&lt;database&gt;&gt;</text>
+    <text x="1250" y="556" text-anchor="middle" class="h">Qdrant</text>
+    <text x="1250" y="581" text-anchor="middle" class="p">payload + vecteur</text>
+    <rect x="1380" y="500" width="130" height="100" class="db" />
+    <text x="1445" y="530" text-anchor="middle" class="st">&lt;&lt;database&gt;&gt;</text>
+    <text x="1445" y="556" text-anchor="middle" class="h">Neo4j</text>
+    <text x="1445" y="581" text-anchor="middle" class="p">relations</text>
+    <path d="M148 300H300" class="line" />
+    <path d="M490 300H590" class="line" />
+    <path d="M780 300H870" class="line" />
+    <path d="M965 245V225H1140" class="dash" />
+    <text x="1010" y="214" class="label">oui : OCR</text>
+    <path d="M965 355V405H1140" class="line" />
+    <text x="1002" y="397" class="label">non / texte conservé</text>
+    <path d="M1242 275V355" class="line" />
+    <path d="M1242 455V500H1095" class="line" />
+    <path d="M1095 550H1160" class="line" />
+    <path d="M1095 575H1380" class="dash" />
+    <text x="1160" y="625" class="label">extraction graphe optionnelle</text>
+    <rect x="60" y="680" width="1480" height="75" rx="12" fill="#102a43" />
+    <text x="800" y="712" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="18" fill="#d9eaf7">Sortie : chunk textuel avec document, page, index et
+        indicateur OCR</text>
+    <text x="800" y="737" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="15" fill="#d9eaf7">Puis journalisation du statut, des compteurs et des erreurs
+        éventuelles.</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="520" viewBox="0 0 1500 520" role="img"
+    aria-labelledby="title desc">
+    <title id="title">Workflow d'ingestion documentaire</title>
+    <desc id="desc">Fichier, parsing, OCR, chunking, embeddings, Qdrant et Neo4j.</desc>
+    <defs>
+        <linearGradient id="bg" x1="0" x2="1">
+            <stop stop-color="#f8fbff" />
+            <stop offset="1" stop-color="#edf5f7" />
+        </linearGradient>
+        <filter id="shadow">
+            <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#193b5a" flood-opacity=".12" />
+        </filter>
+        <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#46728d" />
+        </marker>
+        <style>.t,.s,.h,.p{font-family:Arial,Helvetica,sans-serif}.t{font-size:34px;font-weight:700;fill:#102a43}.s{font-size:15px;font-weight:700;letter-spacing:1.5px;fill:#247ba0}.h{font-size:19px;font-weight:700;fill:#102a43}.p{font-size:14px;fill:#486581}.b{fill:#fff;stroke:#b5cfdf;stroke-width:2;rx:12;filter:url(#shadow)}.blue{fill:#e8f2ff;stroke:#3b82c4}.teal{fill:#e5f8f4;stroke:#159b8d}.gold{fill:#fff5db;stroke:#d99517}.l{stroke:#46728d;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+    </defs>
+    <rect width="1500" height="520" fill="url(#bg)" />
+    <text x="60" y="58" class="t">Workflow d'ingestion et d'indexation</text>
+    <text x="60" y="91" class="s">TRANSFORMER UN DOCUMENT EN CONNAISSANCE RECHERCHABLE</text>
+    <rect x="60" y="150" width="190" height="125" class="b blue" />
+    <text x="155" y="193" text-anchor="middle" class="h">1. Fichier</text>
+    <text x="155" y="222" text-anchor="middle" class="p">PDF · Word · Excel</text>
+    <text x="155" y="248" text-anchor="middle" class="p">ou image</text>
+    <rect x="310" y="150" width="190" height="125" class="b teal" />
+    <text x="405" y="193" text-anchor="middle" class="h">2. Parsing</text>
+    <text x="405" y="222" text-anchor="middle" class="p">texte + pages</text>
+    <text x="405" y="248" text-anchor="middle" class="p">métadonnées</text>
+    <rect x="560" y="150" width="190" height="125" class="b gold" />
+    <text x="655" y="193" text-anchor="middle" class="h">3. OCR</text>
+    <text x="655" y="222" text-anchor="middle" class="p">si scan ou page</text>
+    <text x="655" y="248" text-anchor="middle" class="p">visuelle/corrompue</text>
+    <rect x="810" y="150" width="190" height="125" class="b teal" />
+    <text x="905" y="193" text-anchor="middle" class="h">4. Chunking</text>
+    <text x="905" y="222" text-anchor="middle" class="p">passages de 800 mots</text>
+    <text x="905" y="248" text-anchor="middle" class="p">chevauchement 100</text>
+    <rect x="1060" y="150" width="190" height="125" class="b navy" />
+    <text x="1155" y="193" text-anchor="middle" class="h">5. Embeddings</text>
+    <text x="1155" y="222" text-anchor="middle" class="p">vecteurs normalisés</text>
+    <text x="1155" y="248" text-anchor="middle" class="p">Sentence Transformers</text>
+    <rect x="1310" y="150" width="140" height="125" class="b blue" />
+    <text x="1380" y="193" text-anchor="middle" class="h">6. Index</text>
+    <text x="1380" y="222" text-anchor="middle" class="p">Qdrant</text>
+    <text x="1380" y="248" text-anchor="middle" class="p">+ Neo4j</text>
+    <path d="M250 212H310M500 212H560M750 212H810M1000 212H1060M1250 212H1310" class="l" />
+    <rect x="190" y="355" width="1120" height="90" rx="16" fill="#102a43" />
+    <text x="750" y="391" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="21" font-weight="700" fill="#fff">Traçabilité conservée</text>
+    <text x="750" y="420" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="16" fill="#d9eaf7">document · page · chunk_index · ocr_used · statut d'ingestion</text>
+</svg>

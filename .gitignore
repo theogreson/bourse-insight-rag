@@ -1,0 +1,53 @@
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# --- Node (unused leftovers) ---
+node_modules/
+package.json
+package-lock.json
+
+# --- Data: documents are not redistributed, runtime state stays local ---
+data/documents/*
+!data/documents/.gitkeep
+data/uploads/*
+!data/uploads/.gitkeep
+data/ingestion_log.json
+
+# --- Report, presentation and personal notes (kept out of the code repo) ---
+rapport/
+supervisor_presentation.html
+*.rtf
+
+# --- LaTeX build artifacts ---
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.run.xml
+
+# --- Duplicate PDF exports of the SVG diagrams ---
+docs/*.pdf
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+.DS_Store

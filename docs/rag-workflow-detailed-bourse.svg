@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050"
+    role="img" aria-labelledby="title desc">
+    <title id="title">Detailed architecture of the Casablanca Stock Exchange enterprise RAG agent</title>
+    <desc id="desc">Three-zone architecture showing offline document ingestion, online retrieval and
+        LangGraph orchestration, online grounded generation, and an implementation trust layer.</desc>
+    <defs>
+        <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#f7fafc" />
+            <stop offset="1" stop-color="#eaf2f6" />
+        </linearGradient>
+        <linearGradient id="ingest" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#e5f2fb" />
+            <stop offset="1" stop-color="#d7eaf5" />
+        </linearGradient>
+        <linearGradient id="retrieve" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#e8f7ef" />
+            <stop offset="1" stop-color="#d9f0e7" />
+        </linearGradient>
+        <linearGradient id="generate" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#f1e8fa" />
+            <stop offset="1" stop-color="#e6d9f2" />
+        </linearGradient>
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#16324a" flood-opacity=".16" />
+        </filter>
+        <marker id="arrow" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
+            <path d="M0 0L11 5.5L0 11Z" fill="#365b73" />
+        </marker>
+        <marker id="optional" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
+            <path d="M1 1L10 5.5L1 10" fill="none" stroke="#147d79" stroke-width="1.5" />
+        </marker>
+        <style>
+      .title,.subtitle,.zone,.h,.p,.small,.label,.trust{font-family:Arial,Helvetica,sans-serif}.title{font-size:35px;font-weight:700;fill:#102a43}.subtitle{font-size:17px;fill:#486581}.zone{font-size:21px;font-weight:700;fill:#102a43}.h{font-size:17px;font-weight:700;fill:#102a43}.p{font-size:13px;fill:#486581}.small{font-size:12px;fill:#526d82}.label{font-size:12px;fill:#31586f}.trust{font-size:15px;fill:#d9eaf7}.panel{stroke-width:2.5;rx:18}.card{fill:#fff;stroke:#8fb4c9;stroke-width:2;rx:11;filter:url(#shadow)}.database{fill:#fff4d8;stroke:#d99517}.service{fill:#e4f6f2;stroke:#159b8d}.boundary{fill:#e8f2ff;stroke:#3b82c4}.provider{fill:#eee6f8;stroke:#8055a6}.flow{fill:none;stroke:#365b73;stroke-width:2.6;marker-end:url(#arrow)}.optional-flow{fill:none;stroke:#147d79;stroke-width:2.6;stroke-dasharray:8 6;marker-end:url(#optional)}.dotted{fill:none;stroke:#70889a;stroke-width:2;stroke-dasharray:4 5}.pill{fill:#fff;stroke:#8fb4c9;stroke-width:1.5;rx:12}
+    </style>
+    </defs>
+    <rect width="1600" height="1050" fill="url(#canvas)" />
+    <text x="55" y="54" class="title">ENTERPRISE RAG AGENT — DETAILED WORKFLOW</text>
+    <text x="55" y="84" class="subtitle">Bourse de Casablanca · architecture implémentée · ingestion
+        hors ligne, retrieval en ligne et génération ancrée</text>
+
+    <!-- Three principal zones -->
+    <rect x="45" y="120" width="480" height="690" fill="url(#ingest)" stroke="#3b82c4" class="panel" />
+    <rect x="560" y="120" width="480" height="690" fill="url(#retrieve)" stroke="#159b8d"
+        class="panel" />
+    <rect x="1075" y="120" width="480" height="690" fill="url(#generate)" stroke="#8055a6"
+        class="panel" />
+    <text x="285" y="158" text-anchor="middle" class="zone">DATA INGESTION</text>
+    <text x="285" y="184" text-anchor="middle" class="zone">&amp; VECTORIZATION</text>
+    <text x="285" y="210" text-anchor="middle" class="small">OFFLINE / ADMIN-TRIGGERED</text>
+    <text x="800" y="158" text-anchor="middle" class="zone">RETRIEVAL &amp;</text>
+    <text x="800" y="184" text-anchor="middle" class="zone">AUGMENTATION</text>
+    <text x="800" y="210" text-anchor="middle" class="small">ONLINE / EVERY QUESTION</text>
+    <text x="1315" y="158" text-anchor="middle" class="zone">GROUNDED</text>
+    <text x="1315" y="184" text-anchor="middle" class="zone">GENERATION</text>
+    <text x="1315" y="210" text-anchor="middle" class="small">ONLINE / FINAL RESPONSE</text>
+
+    <!-- Ingestion zone -->
+    <rect x="75" y="250" width="130" height="210" class="card boundary" />
+    <text x="140" y="280" text-anchor="middle" class="h">Sources</text>
+    <text x="140" y="315" text-anchor="middle" class="p">PDF</text>
+    <text x="140" y="338" text-anchor="middle" class="p">DOCX</text>
+    <text x="140" y="361" text-anchor="middle" class="p">XLSX</text>
+    <text x="140" y="384" text-anchor="middle" class="p">PNG / JPG</text>
+    <text x="140" y="426" text-anchor="middle" class="small">data/documents</text>
+    <rect x="240" y="270" width="235" height="95" class="card service" />
+    <text x="357" y="300" text-anchor="middle" class="h">Parser + OCR</text>
+    <text x="357" y="326" text-anchor="middle" class="p">PyMuPDF · docx · pandas</text>
+    <text x="357" y="349" text-anchor="middle" class="p">Tesseract when needed</text>
+    <rect x="240" y="410" width="235" height="95" class="card service" />
+    <text x="357" y="440" text-anchor="middle" class="h">Chunking</text>
+    <text x="357" y="466" text-anchor="middle" class="p">800 words · overlap 100</text>
+    <text x="357" y="489" text-anchor="middle" class="p">page-aware provenance</text>
+    <rect x="100" y="570" width="180" height="105" class="card service" />
+    <text x="190" y="600" text-anchor="middle" class="h">Embedding model</text>
+    <text x="190" y="627" text-anchor="middle" class="p">Sentence Transformers</text>
+    <text x="190" y="650" text-anchor="middle" class="p">normalized vectors</text>
+    <rect x="315" y="570" width="180" height="105" class="card database" />
+    <text x="405" y="600" text-anchor="middle" class="h">Qdrant</text>
+    <text x="405" y="627" text-anchor="middle" class="p">chunks + vectors</text>
+    <text x="405" y="650" text-anchor="middle" class="p">enterprise_docs</text>
+    <rect x="100" y="705" width="180" height="65" class="card database" />
+    <text x="190" y="732" text-anchor="middle" class="h">Neo4j graph</text>
+    <text x="190" y="754" text-anchor="middle" class="p">entities + relations</text>
+    <rect x="315" y="705" width="180" height="65" class="card database" />
+    <text x="405" y="732" text-anchor="middle" class="h">Ingestion journal</text>
+    <text x="405" y="754" text-anchor="middle" class="p">status + counters</text>
+    <path d="M205 355H240" class="flow" />
+    <path d="M357 365V410" class="flow" />
+    <path d="M357 505L190 570" class="flow" />
+    <path d="M357 505L405 570" class="flow" />
+    <path d="M190 675V705" class="optional-flow" />
+    <path d="M405 675V705" class="flow" />
+    <text x="84" y="795" class="label">Optional graph extraction is isolated from vector indexing.</text>
+
+    <!-- Retrieval zone -->
+    <rect x="590" y="250" width="180" height="92" class="card boundary" />
+    <text x="680" y="280" text-anchor="middle" class="h">User interface</text>
+    <text x="680" y="307" text-anchor="middle" class="p">question + thread_id</text>
+    <text x="680" y="328" text-anchor="middle" class="p">POST /ask</text>
+    <rect x="825" y="250" width="180" height="92" class="card service" />
+    <text x="915" y="280" text-anchor="middle" class="h">FastAPI + auth</text>
+    <text x="915" y="307" text-anchor="middle" class="p">signed session cookie</text>
+    <text x="915" y="328" text-anchor="middle" class="p">Pydantic validation</text>
+    <rect x="590" y="400" width="180" height="110" class="card service" />
+    <text x="680" y="430" text-anchor="middle" class="h">Conversation memory</text>
+    <text x="680" y="457" text-anchor="middle" class="p">Redis / local fallback</text>
+    <text x="680" y="480" text-anchor="middle" class="p">summary + rewrite</text>
+    <rect x="825" y="400" width="180" height="110" class="card service" />
+    <text x="915" y="430" text-anchor="middle" class="h">LangGraph router</text>
+    <text x="915" y="457" text-anchor="middle" class="p">VECTOR or HYBRID</text>
+    <text x="915" y="480" text-anchor="middle" class="p">state graph</text>
+    <rect x="590" y="575" width="180" height="110" class="card service" />
+    <text x="680" y="605" text-anchor="middle" class="h">Hybrid retrieval</text>
+    <text x="680" y="632" text-anchor="middle" class="p">Qdrant + BM25</text>
+    <text x="680" y="655" text-anchor="middle" class="p">Cross-Encoder rerank</text>
+    <rect x="825" y="575" width="180" height="110" class="card database" />
+    <text x="915" y="605" text-anchor="middle" class="h">Neo4j query</text>
+    <text x="915" y="632" text-anchor="middle" class="p">entity matching</text>
+    <text x="915" y="655" text-anchor="middle" class="p">HYBRID only</text>
+    <path d="M770 296H825" class="flow" />
+    <path d="M915 342V400" class="flow" />
+    <path d="M825 296H770" class="return" />
+    <path d="M825 455H770" class="flow" />
+    <path d="M915 510V575" class="flow" />
+    <path d="M825 455H770V575" class="flow" />
+    <path d="M770 630H1040V300H1075" class="flow" />
+    <path d="M915 510V575" class="optional-flow" />
+    <path d="M1005 630H1040" class="optional-flow" />
+    <text x="775" y="548" class="label">relationship keywords</text>
+    <text x="785" y="720" class="label">retrieved context</text>
+
+    <!-- Generation zone -->
+    <rect x="1105" y="250" width="180" height="100" class="card service" />
+    <text x="1195" y="280" text-anchor="middle" class="h">Context assembly</text>
+    <text x="1195" y="307" text-anchor="middle" class="p">bounded chunks</text>
+    <text x="1195" y="329" text-anchor="middle" class="p">+ optional graph facts</text>
+    <rect x="1340" y="250" width="180" height="100" class="card provider" />
+    <text x="1430" y="280" text-anchor="middle" class="h">LLM provider</text>
+    <text x="1430" y="307" text-anchor="middle" class="p">Groq · OpenAI</text>
+    <text x="1430" y="329" text-anchor="middle" class="p">Anthropic · Ollama</text>
+    <rect x="1105" y="430" width="180" height="100" class="card service" />
+    <text x="1195" y="460" text-anchor="middle" class="h">Grounded prompt</text>
+    <text x="1195" y="487" text-anchor="middle" class="p">same question language</text>
+    <text x="1195" y="509" text-anchor="middle" class="p">context only</text>
+    <rect x="1340" y="430" width="180" height="100" class="card service" />
+    <text x="1430" y="460" text-anchor="middle" class="h">Citation check</text>
+    <text x="1430" y="487" text-anchor="middle" class="p">known filenames</text>
+    <text x="1430" y="509" text-anchor="middle" class="p">unverifiable flags</text>
+    <rect x="1220" y="610" width="250" height="92" class="card boundary" />
+    <text x="1345" y="640" text-anchor="middle" class="h">Final response</text>
+    <text x="1345" y="667" text-anchor="middle" class="p">answer + sources + route</text>
+    <text x="1345" y="687" text-anchor="middle" class="p">stored in conversation history</text>
+    <path d="M1195 350V430" class="flow" />
+    <path d="M1285 300H1340" class="flow" />
+    <path d="M1430 350V430" class="flow" />
+    <path d="M1285 480H1340" class="flow" />
+    <path d="M1430 530V610H1345" class="flow" />
+    <path d="M1195 530V610H1345" class="flow" />
+    <path d="M1345 702V775H680V510" class="return" />
+    <text x="1320" y="590" class="label">verified output</text>
+
+    <!-- Trust layer -->
+    <rect x="45" y="850" width="1510" height="150" fill="#102a43" stroke="#d99517" stroke-width="3"
+        stroke-dasharray="10 6" rx="18" />
+    <text x="800" y="883" text-anchor="middle" class="zone" fill="#fff">IMPLEMENTED TRUST &amp;
+        EVALUATION LAYER</text>
+    <rect x="90" y="910" width="255" height="55" class="pill" />
+    <text x="217" y="933" text-anchor="middle" class="h">Signed sessions</text>
+    <text x="217" y="953" text-anchor="middle" class="small">user / admin roles</text>
+    <rect x="385" y="910" width="255" height="55" class="pill" />
+    <text x="512" y="933" text-anchor="middle" class="h">Source provenance</text>
+    <text x="512" y="953" text-anchor="middle" class="small">document · page · chunk</text>
+    <rect x="680" y="910" width="255" height="55" class="pill" />
+    <text x="807" y="933" text-anchor="middle" class="h">Graceful fallback</text>
+    <text x="807" y="953" text-anchor="middle" class="small">Neo4j / Redis optional</text>
+    <rect x="975" y="910" width="255" height="55" class="pill" />
+    <text x="1102" y="933" text-anchor="middle" class="h">Operational controls</text>
+    <text x="1102" y="953" text-anchor="middle" class="small">locks · journal · health</text>
+    <rect x="1270" y="910" width="235" height="55" class="pill" />
+    <text x="1387" y="933" text-anchor="middle" class="h">Evaluation</text>
+    <text x="1387" y="953" text-anchor="middle" class="small">gold set · metrics · tests</text>
+</svg>

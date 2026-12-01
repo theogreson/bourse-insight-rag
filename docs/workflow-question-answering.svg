@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="650" viewBox="0 0 1500 650" role="img"
+    aria-labelledby="title desc">
+    <title id="title">Workflow de question-réponse RAG</title>
+    <desc id="desc">Question, authentification, mémoire, routage, retrieval, Neo4j optionnel, LLM et
+        vérification des citations.</desc>
+    <defs>
+        <linearGradient id="bg" x1="0" x2="1">
+            <stop stop-color="#f8fbff" />
+            <stop offset="1" stop-color="#edf5f7" />
+        </linearGradient>
+        <filter id="shadow">
+            <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#193b5a" flood-opacity=".12" />
+        </filter>
+        <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#46728d" />
+        </marker>
+        <style>.t,.s,.h,.p,.small{font-family:Arial,Helvetica,sans-serif}.t{font-size:34px;font-weight:700;fill:#102a43}.s{font-size:15px;font-weight:700;letter-spacing:1.5px;fill:#247ba0}.h{font-size:18px;font-weight:700;fill:#102a43}.p{font-size:14px;fill:#486581}.small{font-size:12px;fill:#526d82}.b{fill:#fff;stroke:#b5cfdf;stroke-width:2;rx:12;filter:url(#shadow)}.blue{fill:#e8f2ff;stroke:#3b82c4}.teal{fill:#e5f8f4;stroke:#159b8d}.gold{fill:#fff5db;stroke:#d99517}.navy{fill:#eaf0fb;stroke:#345b8c}.l{stroke:#46728d;stroke-width:3;fill:none;marker-end:url(#a)}.d{stroke:#159b8d;stroke-width:3;stroke-dasharray:8 7;fill:none;marker-end:url(#a)}</style>
+    </defs>
+    <rect width="1500" height="650" fill="url(#bg)" />
+    <text x="60" y="58" class="t">Workflow de question-réponse</text>
+    <text x="60" y="91" class="s">RECHERCHE HYBRIDE · ORCHESTRATION · GÉNÉRATION CONTRÔLÉE</text>
+    <rect x="60" y="165" width="185" height="115" class="b blue" />
+    <text x="152" y="205" text-anchor="middle" class="h">Question</text>
+    <text x="152" y="234" text-anchor="middle" class="p">texte + thread_id</text>
+    <text x="152" y="258" text-anchor="middle" class="small">POST /ask</text>
+    <rect x="300" y="165" width="185" height="115" class="b teal" />
+    <text x="392" y="205" text-anchor="middle" class="h">API</text>
+    <text x="392" y="234" text-anchor="middle" class="p">session + Pydantic</text>
+    <text x="392" y="258" text-anchor="middle" class="small">création du thread</text>
+    <rect x="540" y="165" width="185" height="115" class="b navy" />
+    <text x="632" y="205" text-anchor="middle" class="h">LangGraph</text>
+    <text x="632" y="234" text-anchor="middle" class="p">historique + route</text>
+    <text x="632" y="258" text-anchor="middle" class="small">VECTOR / HYBRID</text>
+    <rect x="780" y="165" width="220" height="115" class="b teal" />
+    <text x="890" y="205" text-anchor="middle" class="h">Retrieval</text>
+    <text x="890" y="234" text-anchor="middle" class="p">Qdrant + BM25</text>
+    <text x="890" y="258" text-anchor="middle" class="small">Cross-Encoder</text>
+    <rect x="1055" y="165" width="185" height="115" class="b gold" />
+    <text x="1147" y="205" text-anchor="middle" class="h">LLM</text>
+    <text x="1147" y="234" text-anchor="middle" class="p">contexte borné</text>
+    <text x="1147" y="258" text-anchor="middle" class="small">même langue</text>
+    <rect x="1295" y="165" width="150" height="115" class="b blue" />
+    <text x="1370" y="205" text-anchor="middle" class="h">Réponse</text>
+    <text x="1370" y="234" text-anchor="middle" class="p">sources</text>
+    <text x="1370" y="258" text-anchor="middle" class="small">vérifiées</text>
+    <path d="M245 222H300M485 222H540M725 222H780M1000 222H1055M1240 222H1295" class="l" />
+    <rect x="575" y="385" width="300" height="110" class="b gold" />
+    <text x="725" y="425" text-anchor="middle" class="h">Neo4j</text>
+    <text x="725" y="454" text-anchor="middle" class="p">entités et voisinage direct</text>
+    <text x="725" y="478" text-anchor="middle" class="small">uniquement pour HYBRID</text>
+    <path d="M632 280V350H725V385" class="d" />
+    <path d="M875 385V350H890V280" class="d" />
+    <rect x="180" y="545" width="1140" height="58" rx="14" fill="#102a43" />
+    <text x="750" y="581" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="17" fill="#d9eaf7">La réponse est enregistrée dans la mémoire puis renvoyée avec
+        route, sources et citations non vérifiables.</text>
+</svg>

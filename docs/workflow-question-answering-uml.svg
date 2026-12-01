@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img"
+    aria-labelledby="title desc">
+    <title id="title">UML activity workflow for question answering</title>
+    <desc id="desc">Question answering activity with authentication, history, classification, hybrid
+        retrieval, generation and citation verification.</desc>
+    <defs>
+        <linearGradient id="bg" x1="0" x2="1">
+            <stop stop-color="#f7fafc" />
+            <stop offset="1" stop-color="#eaf2f6" />
+        </linearGradient>
+        <filter id="shadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#16324a" flood-opacity=".14" />
+        </filter>
+        <marker id="a" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
+            <path d="M0 0L11 5.5L0 11Z" fill="#365b73" />
+        </marker>
+        <style>.t,.s,.st,.h,.p,.n{font-family:Arial,Helvetica,sans-serif}.t{font-size:34px;font-weight:700;fill:#102a43}.s{font-size:15px;font-weight:700;letter-spacing:1.2px;fill:#1f5d7a}.st{font-size:12px;font-style:italic;fill:#517087}.h{font-size:18px;font-weight:700;fill:#102a43}.p{font-size:14px;fill:#486581}.n{font-size:13px;fill:#526d82}.box{fill:#fff;stroke:#3b82c4;stroke-width:2;rx:10;filter:url(#shadow)}.control{fill:#e4f6f2;stroke:#159b8d}.decision{fill:#fff3d6;stroke:#d99517}.db{fill:#fff3d6;stroke:#d99517}.line{fill:none;stroke:#365b73;stroke-width:2.5;marker-end:url(#a)}.dash{fill:none;stroke:#147d79;stroke-width:2.5;stroke-dasharray:8 6;marker-end:url(#a)}.label{font:12px Arial,Helvetica,sans-serif;fill:#31586f}</style>
+    </defs>
+    <rect width="1600" height="900" fill="url(#bg)" />
+    <text x="60" y="55" class="t">Workflow question-réponse — UML activity view</text>
+    <text x="60" y="84" class="s">DE LA QUESTION UTILISATEUR À LA RÉPONSE SOURCÉE</text>
+    <rect x="60" y="125" width="1480" height="650" fill="#ffffff66" stroke="#8fb4c9"
+        stroke-width="2" stroke-dasharray="8 5" rx="14" />
+    <text x="82" y="151" class="s">&lt;&lt;activity&gt;&gt; TRAITEMENT D'UNE QUESTION</text>
+    <circle cx="130" cy="275" r="18" fill="#102a43" />
+    <text x="165" y="281" class="n">question reçue</text>
+    <rect x="290" y="225" width="190" height="100" class="box" />
+    <text x="385" y="255" text-anchor="middle" class="st">&lt;&lt;boundary&gt;&gt;</text>
+    <text x="385" y="281" text-anchor="middle" class="h">POST /ask</text>
+    <text x="385" y="306" text-anchor="middle" class="p">session + Pydantic</text>
+    <rect x="560" y="225" width="210" height="100" class="control" />
+    <text x="665" y="255" text-anchor="middle" class="st">&lt;&lt;control&gt;&gt;</text>
+    <text x="665" y="281" text-anchor="middle" class="h">Historique</text>
+    <text x="665" y="306" text-anchor="middle" class="p">résumé / reformulation</text>
+    <polygon points="945,220 1050,275 945,330 840,275" class="decision" />
+    <text x="945" y="265" text-anchor="middle" class="st">&lt;&lt;decision&gt;&gt;</text>
+    <text x="945" y="289" text-anchor="middle" class="h">Route ?</text>
+    <rect x="1140" y="170" width="245" height="105" class="control" />
+    <text x="1262" y="200" text-anchor="middle" class="st">&lt;&lt;component&gt;&gt;</text>
+    <text x="1262" y="226" text-anchor="middle" class="h">VECTOR retrieval</text>
+    <text x="1262" y="252" text-anchor="middle" class="p">Qdrant + BM25 + rerank</text>
+    <rect x="1140" y="360" width="245" height="105" class="control" />
+    <text x="1262" y="390" text-anchor="middle" class="st">&lt;&lt;component&gt;&gt;</text>
+    <text x="1262" y="416" text-anchor="middle" class="h">HYBRID retrieval</text>
+    <text x="1262" y="442" text-anchor="middle" class="p">VECTOR + Neo4j</text>
+    <rect x="805" y="515" width="245" height="105" class="control" />
+    <text x="927" y="545" text-anchor="middle" class="st">&lt;&lt;component&gt;&gt;</text>
+    <text x="927" y="571" text-anchor="middle" class="h">Contexte borné</text>
+    <text x="927" y="597" text-anchor="middle" class="p">chunks + faits graphe</text>
+    <rect x="1135" y="515" width="245" height="105" class="control" />
+    <text x="1257" y="545" text-anchor="middle" class="st">&lt;&lt;component&gt;&gt;</text>
+    <text x="1257" y="571" text-anchor="middle" class="h">Génération LLM</text>
+    <text x="1257" y="597" text-anchor="middle" class="p">langue de la question</text>
+    <rect x="1135" y="675" width="245" height="70" class="db" />
+    <text x="1257" y="703" text-anchor="middle" class="st">&lt;&lt;control&gt;&gt;</text>
+    <text x="1257" y="728" text-anchor="middle" class="h">Citations vérifiées</text>
+    <path d="M148 275H290" class="line" />
+    <path d="M480 275H560" class="line" />
+    <path d="M770 275H840" class="line" />
+    <path d="M945 220V195H1140" class="line" />
+    <text x="1010" y="187" class="label">VECTOR</text>
+    <path d="M945 330V412H1140" class="dash" />
+    <text x="1010" y="404" class="label">HYBRID</text>
+    <path d="M1262 275V515H1050" class="line" />
+    <path d="M1262 465V515" class="dash" />
+    <path d="M1050 568H1135" class="line" />
+    <path d="M1257 620V675" class="line" />
+    <rect x="110" y="820" width="1380" height="48" rx="11" fill="#102a43" />
+    <text x="800" y="851" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="16" fill="#d9eaf7">Réponse retournée : answer · sources · route · thread_id ·
+        citations non vérifiables</text>
+</svg>

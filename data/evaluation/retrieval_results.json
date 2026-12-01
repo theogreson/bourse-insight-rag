@@ -1,0 +1,141 @@
+{
+  "dataset": "data/evaluation/gold_questions.jsonl",
+  "documents_dir": "./data/documents",
+  "documents_loaded": 27,
+  "chunks_loaded": 598,
+  "top_k": 5,
+  "native_text_only": true,
+  "questions": 5,
+  "answerable_questions": 4,
+  "negative_questions": 1,
+  "metrics": {
+    "document_hit_at_1": 0.5,
+    "document_hit_at_k": 0.5,
+    "page_hit_at_k": 0.25,
+    "mrr": 0.5,
+    "answer_anchor_support_at_k": 0.25,
+    "negative_no_gold_document_at_k": 1.0
+  },
+  "cases": [
+    {
+      "id": "attijari_net_profit_2018",
+      "must_refuse": false,
+      "top_documents": [
+        "ATTIJARIWAFA-BANK_2018.pdf",
+        "ATTIJARIWAFA-BANK_2018.pdf",
+        "ATTIJARIWAFA-BANK_2018.pdf",
+        "ATTIJARIWAFA-BANK_2018.pdf",
+        "ATTIJARIWAFA-BANK_2018.pdf"
+      ],
+      "top_pages": [
+        12,
+        2,
+        13,
+        2,
+        16
+      ],
+      "document_hit_at_1": true,
+      "document_hit_at_k": true,
+      "page_hit_at_k": false,
+      "reciprocal_rank": 1.0,
+      "answer_anchor_support_at_k": false,
+      "negative_has_no_gold_document": false
+    },
+    {
+      "id": "market_cap_2024",
+      "must_refuse": false,
+      "top_documents": [
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "EN LE MARCHé DES CAPITAUX EN CHIFFRES 2025.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "EN LE MARCHé DES CAPITAUX EN CHIFFRES 2023.pdf"
+      ],
+      "top_pages": [
+        57,
+        53,
+        30,
+        50,
+        26
+      ],
+      "document_hit_at_1": false,
+      "document_hit_at_k": false,
+      "page_hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "answer_anchor_support_at_k": false,
+      "negative_has_no_gold_document": false
+    },
+    {
+      "id": "ipo_definition",
+      "must_refuse": false,
+      "top_documents": [
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf"
+      ],
+      "top_pages": [
+        142,
+        99,
+        121,
+        137,
+        10
+      ],
+      "document_hit_at_1": false,
+      "document_hit_at_k": false,
+      "page_hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "answer_anchor_support_at_k": false,
+      "negative_has_no_gold_document": false
+    },
+    {
+      "id": "maroc_telecom_cash_flow_2017",
+      "must_refuse": false,
+      "top_documents": [
+        "MAROC-TELECOM_2017.pdf",
+        "v3_mai_2024-guide_investisseurs_etrangers.pdf",
+        "MAROC-TELECOM_2017.pdf",
+        "MAROC-TELECOM_2017.pdf",
+        "MAROC-TELECOM_2014.pdf"
+      ],
+      "top_pages": [
+        3,
+        5,
+        1,
+        2,
+        1
+      ],
+      "document_hit_at_1": true,
+      "document_hit_at_k": true,
+      "page_hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "answer_anchor_support_at_k": true,
+      "negative_has_no_gold_document": false
+    },
+    {
+      "id": "negative_fictional_company",
+      "must_refuse": true,
+      "top_documents": [
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf",
+        "AMMC ANNUAL REPORT 2024.pdf"
+      ],
+      "top_pages": [
+        173,
+        39,
+        130,
+        139,
+        165
+      ],
+      "document_hit_at_1": false,
+      "document_hit_at_k": false,
+      "page_hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "answer_anchor_support_at_k": false,
+      "negative_has_no_gold_document": true
+    }
+  ]
+}

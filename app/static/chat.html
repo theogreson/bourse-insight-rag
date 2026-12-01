@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Casablanca Intelligence — Assistant</title>
+  <link rel="stylesheet" href="/static/theme.css">
+  <style>
+    :root {
+      --navy: #062b5a;
+      --blue: #1769d1;
+      --ink: #13213a;
+      --muted: #66758c;
+      --line: #e4eaf2;
+      --bg: #f5f7fb;
+      --card: #fff;
+      --gold: #dfad44;
+      --green: #168456;
+      --shadow: 0 15px 42px rgba(19, 33, 58, .08)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--bg);
+      font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    button,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr)
+    }
+
+    .side {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 18px;
+      color: #d9e5f5;
+      background: radial-gradient(circle at 10% 0, #145ba1, transparent 32%), var(--navy);
+      display: flex;
+      flex-direction: column
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px 28px;
+      border-bottom: 1px solid #ffffff22
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 11px;
+      background: #fff;
+      padding: 4px
+    }
+
+    .brand small {
+      display: block;
+      color: #96b8df;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase
+    }
+
+    .brand strong {
+      display: block;
+      color: #fff;
+      font-size: 15px
+    }
+
+    .nav-label {
+      margin: 28px 10px 9px;
+      color: #8daed3;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 45px;
+      padding: 0 12px;
+      margin: 3px 0;
+      border-radius: 10px;
+      color: #c8d9ed;
+      text-decoration: none;
+      font-weight: 650
+    }
+
+    .nav:hover {
+      background: #ffffff14;
+      color: #fff
+    }
+
+    .nav.active {
+      color: #fff;
+      background: #ffffff24;
+      box-shadow: inset 3px 0 var(--gold)
+    }
+
+    .icon {
+      width: 19px;
+      text-align: center;
+      font-size: 16px
+    }
+
+    .side-footer {
+      margin-top: auto;
+      padding: 18px 10px 0;
+      border-top: 1px solid #ffffff22;
+      color: #91afd0;
+      font-size: 11px;
+      line-height: 1.6
+    }
+
+    .online {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #b9d6c6;
+      font-size: 12px
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #54d18c;
+      box-shadow: 0 0 0 4px #54d18c22
+    }
+
+    .main {
+      min-width: 0;
+      padding: 0 38px 30px
+    }
+
+    .top {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .crumb {
+      display: flex;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .crumb b {
+      color: var(--ink)
+    }
+
+    .security {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid #dbe8df;
+      border-radius: 999px;
+      background: #f3fbf6;
+      color: #18774e;
+      font-size: 11px;
+      font-weight: 750
+    }
+
+    .security:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green)
+    }
+
+    .content {
+      max-width: 1040px;
+      margin: auto;
+      padding-top: 34px
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 26px;
+      margin-bottom: 25px
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-transform: uppercase
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(25px, 3vw, 36px);
+      line-height: 1.14;
+      letter-spacing: -.045em
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px
+    }
+
+    .notice {
+      flex: 0 0 260px;
+      align-self: flex-end;
+      padding: 15px 17px;
+      border: 1px solid #f1dfb8;
+      border-radius: 12px;
+      background: #fffaf0;
+      color: #745b25;
+      font-size: 12px
+    }
+
+    .notice b {
+      display: block;
+      margin-bottom: 3px;
+      color: #5e4616
+    }
+
+    .chat-card {
+      max-width: 920px;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow)
+    }
+
+    .chat-head {
+      min-height: 68px;
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .chat-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 780
+    }
+
+    .assistant-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 9px;
+      background: #eaf3ff;
+      color: var(--blue);
+      font-size: 16px
+    }
+
+    .route-status {
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .route-status b {
+      color: var(--ink)
+    }
+
+    .log {
+      min-height: 390px;
+      max-height: calc(100vh - 315px);
+      overflow: auto;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-behavior: smooth
+    }
+
+    .empty {
+      max-width: 650px;
+      margin: auto;
+      padding: 20px 0 14px;
+      text-align: center
+    }
+
+    .empty-icon {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 15px;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #e8f3ff, #f7fbff);
+      color: var(--blue);
+      font-size: 25px
+    }
+
+    .empty h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 22px;
+      letter-spacing: -.025em
+    }
+
+    .empty p {
+      margin: 8px auto 17px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .suggestions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .suggestion {
+      padding: 8px 11px;
+      border: 1px solid #dae5f3;
+      border-radius: 999px;
+      background: #fff;
+      color: #315176;
+      font-size: 12px
+    }
+
+    .suggestion:hover {
+      border-color: #9fc2ed;
+      background: #f5f9ff;
+      color: var(--blue)
+    }
+
+    .empty:after {
+      content: "Réponses documentées · sources consultables · piste d'audit";
+      display: block;
+      margin-top: 22px;
+      color: #8b6a2b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em
+    }
+
+    .message {
+      max-width: min(79%, 720px);
+      animation: appear .18s ease-out
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(5px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .user {
+      align-self: flex-end;
+      padding: 12px 15px;
+      border-radius: 16px 16px 4px 16px;
+      background: linear-gradient(135deg, var(--navy), #0a407f);
+      box-shadow: 0 7px 18px #062b5a26;
+      color: #fff;
+      white-space: pre-wrap
+    }
+
+    .answer-wrap {
+      align-self: flex-start
+    }
+
+    .answer-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 6px 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 750
+    }
+
+    .answer-label span {
+      display: grid;
+      width: 18px;
+      height: 18px;
+      place-items: center;
+      border-radius: 6px;
+      background: #eaf3ff;
+      color: var(--blue)
+    }
+
+    .answer {
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 5px 16px 16px;
+      background: #fff;
+      box-shadow: 0 4px 14px #13213a0c;
+      white-space: pre-wrap;
+      word-break: break-word
+    }
+
+    .answer.error {
+      border-color: #f1c8cb;
+      background: #fff8f8;
+      color: #9d2832
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+      padding-left: 3px
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 750
+    }
+
+    .route-vector {
+      background: #edf5ff;
+      color: #2364aa
+    }
+
+    .route-hybrid {
+      background: #f3edff;
+      color: #6442a4
+    }
+
+    .route-market {
+      background: #eaf8f1;
+      color: #177748
+    }
+
+    .route-graph {
+      background: #f3edff;
+      color: #6442a4
+    }
+
+    .audit {
+      background: #f4f6f9;
+      color: #68778b;
+      font: 10px ui-monospace, SFMono-Regular, Consolas, monospace
+    }
+
+    details.sources {
+      margin-top: 10px
+    }
+
+    details.sources summary {
+      width: fit-content;
+      padding: 6px 9px;
+      border-radius: 8px;
+      color: #77602d;
+      background: #fff9e9;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 720
+    }
+
+    .source-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 8px
+    }
+
+    .source {
+      padding: 8px 10px;
+      border-left: 3px solid var(--gold);
+      border-radius: 5px 8px 8px 5px;
+      background: #fafbfd;
+      color: #41526a;
+      font-size: 12px
+    }
+
+    .source b {
+      color: var(--ink)
+    }
+
+    .warning {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fff7e8;
+      color: #7d5a11;
+      font-size: 12px
+    }
+
+    .loading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-style: italic
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 3px
+    }
+
+    .dots i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: pulse 1.1s infinite alternate
+    }
+
+    .dots i:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    .dots i:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes pulse {
+      to {
+        opacity: .25;
+        transform: translateY(-2px)
+      }
+    }
+
+    .composer {
+      padding: 16px 20px 18px;
+      border-top: 1px solid var(--line);
+      background: #fcfdff
+    }
+
+    .compose {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding: 8px 9px 8px 14px;
+      border: 1px solid #ced9e8;
+      border-radius: 13px;
+      background: #fff
+    }
+
+    .compose:focus-within {
+      border-color: #78a9e4;
+      box-shadow: 0 0 0 4px #1769d11a
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 29px;
+      max-height: 120px;
+      padding: 5px 0;
+      resize: none;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+      line-height: 1.45
+    }
+
+    textarea::placeholder {
+      color: #96a3b5
+    }
+
+    .send {
+      display: grid;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 0;
+      border-radius: 9px;
+      color: #fff;
+      background: var(--blue);
+      font-size: 17px
+    }
+
+    .send:hover:not(:disabled) {
+      background: var(--navy);
+      transform: translateY(-1px)
+    }
+
+    .send:disabled {
+      cursor: wait;
+      opacity: .55
+    }
+
+    .composer-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 8px;
+      color: #8693a5;
+      font-size: 11px
+    }
+
+    .mobile {
+      display: none
+    }
+
+    .vh {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    @media(max-width:800px) {
+      .app {
+        display: block
+      }
+
+      .side {
+        display: none
+      }
+
+      .main {
+        padding: 0 16px 24px
+      }
+
+      .top {
+        height: 64px
+      }
+
+      .mobile {
+        display: block;
+        color: var(--navy);
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: .1em
+      }
+
+      .content {
+        padding-top: 22px
+      }
+
+      .chat-card {
+        max-width: none
+      }
+
+      .hero {
+        display: block
+      }
+
+      .notice {
+        margin-top: 18px
+      }
+
+      .log {
+        min-height: 390px;
+        max-height: none;
+        padding: 18px
+      }
+
+      .message {
+        max-width: 91%
+      }
+
+      .chat-head {
+        padding: 13px 16px
+      }
+
+      .composer {
+        padding: 13px
+      }
+
+      .security {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="side" aria-label="Navigation principale">
+      <div class="brand"><img src="/static/logo_bourse.png" alt="Bourse de Casablanca">
+        <div><small>Bourse de Casablanca</small><strong>Intelligence Hub</strong></div>
+      </div>
+      <p class="nav-label">Espace de travail</p><a class="nav active" href="/chat"><span
+          class="icon">◈</span>Assistant</a><a class="nav" id="adminNav" href="/dashboard" hidden><span
+          class="icon">▦</span>Administration</a>
+      <p class="nav-label">Raccourcis</p><a class="nav" href="/docs"><span class="icon">?</span>Documentation API</a>
+      <div class="side-footer">
+        <div class="online"><i class="dot"></i>Systèmes disponibles</div>
+        <p>Usage interne uniquement.<br>Vérifiez toujours les sources.</p>
+        <a class="nav" href="/logout">Se déconnecter</a>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="top">
+        <div><span class="mobile">CASABLANCA INTELLIGENCE</span>
+          <div class="crumb"><span>Accueil</span><span>›</span><b>Assistant documentaire</b></div>
+        </div><span class="security" id="securityLabel">Environnement interne sécurisé</span>
+      </header>
+      <div class="content">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Recherche augmentée</p>
+            <h1>Des réponses sourcées, pour décider avec plus de contexte.</h1>
+            <p>Interrogez les documents internes et les données de marché approuvées en français, arabe, anglais ou
+              darija.</p>
+          </div>
+          <aside class="notice"><b>Important</b>Cette interface ne fournit pas de conseil en investissement. Vérifiez
+            les sources et données avant toute décision.</aside>
+        </section>
+        <section class="chat-card" aria-label="Conversation">
+          <div class="chat-head">
+            <div class="chat-title"><span class="assistant-mark">✦</span><span>Conversation</span></div><span
+              class="route-status">Dernier mode : <b id="routeStatus">en attente</b></span>
+          </div>
+          <div class="log" id="chat" aria-live="polite">
+            <div class="empty" id="emptyState">
+              <div class="empty-icon">⌁</div>
+              <h2>Comment puis-je vous aider ?</h2>
+              <p>Posez une question sur les rapports, procédures, données financières ou données de marché disponibles.
+              </p>
+              <div class="suggestions"><button class="suggestion" type="button">Comment fonctionne la Bourse de
+                  Casablanca ?</button><button class="suggestion" type="button">Qu'est-ce qu'une introduction en bourse
+                  (IPO) ?</button><button class="suggestion" type="button">Quel est le rôle de l'AMMC ?</button></div>
+            </div>
+          </div>
+          <form class="composer" id="form">
+            <div class="compose"><label class="vh" for="question">Votre question</label><textarea id="question" rows="1"
+                placeholder="Écrivez votre question…" autocomplete="off" required></textarea><button class="send"
+                type="submit" id="submitBtn" aria-label="Envoyer">↑</button></div>
+            <div class="composer-foot"><span>Entrée pour envoyer · Maj + Entrée pour une nouvelle
+                ligne</span><span>Sources et piste d'audit incluses</span>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    const chat = document.getElementById('chat'), form = document.getElementById('form'), input = document.getElementById('question'), submit = document.getElementById('submitBtn'), empty = document.getElementById('emptyState'), routeStatus = document.getElementById('routeStatus'), adminNav = document.getElementById('adminNav'), securityLabel = document.getElementById('securityLabel'), routes = { vector: 'Documents', hybrid: 'Documents + graphe', market: 'Données structurées', graph: 'Graphe de connaissances' }, TIMEOUT = 120000;
+    fetch('/session').then(response => response.ok ? response.json() : null).then(session => { if (session && session.role === 'admin') { adminNav.hidden = false; securityLabel.innerText = 'Mode administrateur sécurisé' } }).catch(() => { });
+    const scroll = () => chat.scrollTop = chat.scrollHeight; const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px' }; const text = (tag, cls, value) => { const e = document.createElement(tag); e.className = cls; e.innerText = value; return e };
+    function userMessage(value) { if (empty) empty.remove(); const e = text('div', 'message user', value); e.dir = 'auto'; chat.append(e); scroll() }
+    function loading() { const wrap = document.createElement('div'); wrap.className = 'message answer-wrap'; const label = document.createElement('div'); label.className = 'answer-label'; label.innerHTML = '<span>✦</span> Assistant'; const answer = document.createElement('div'); answer.className = 'answer loading'; answer.innerHTML = '<span class="dots"><i></i><i></i><i></i></span> Recherche des éléments pertinents…'; wrap.append(label, answer); chat.append(wrap); scroll(); return wrap }
+    function answer(data) { const wrap = document.createElement('div'); wrap.className = 'message answer-wrap'; wrap.dir = 'auto'; const label = document.createElement('div'); label.className = 'answer-label'; label.innerHTML = '<span>✦</span> Assistant'; wrap.append(label, text('div', 'answer', (typeof data.answer === 'string' && data.answer.trim()) || 'Aucune réponse reçue.')); const meta = document.createElement('div'); meta.className = 'meta'; const route = String(data.route || 'vector').toLowerCase(); meta.append(text('span', 'tag route-' + route, routes[route] || route)); if (data.audit_id) meta.append(text('span', 'tag audit', 'Audit · ' + data.audit_id.slice(0, 8))); wrap.append(meta); const sources = Array.isArray(data.sources) ? data.sources : []; if (sources.length) { const details = document.createElement('details'); details.className = 'sources'; details.append(text('summary', '', sources.length + (sources.length > 1 ? ' sources récupérées' : ' source récupérée'))); const list = document.createElement('div'); list.className = 'source-list'; sources.forEach(s => { const p = s.page ? ' · page ' + s.page : ''; const c = Number.isInteger(s.chunk_index) ? ' · extrait ' + (s.chunk_index + 1) : ''; const item = document.createElement('div'); item.className = 'source'; const name = document.createElement('b'); name.innerText = s.document_name || 'Source inconnue'; item.append(name, document.createTextNode(p + c)); list.append(item) }); details.append(list); wrap.append(details) } const bad = Array.isArray(data.unverifiable_citations) ? data.unverifiable_citations : []; if (bad.length) wrap.append(text('div', 'warning', 'Attention : citation non vérifiée — ' + bad.join(', '))); return wrap }
+    async function ask(question) { userMessage(question); input.value = ''; grow(); submit.disabled = true; const wait = loading(), controller = new AbortController(), timer = setTimeout(() => controller.abort(), TIMEOUT); try { const threadId = sessionStorage.getItem('rag_thread_id'); const response = await fetch('/ask/stream', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, top_k: 3, thread_id: threadId }), signal: controller.signal }); if (!response.ok) { let detail = ''; try { const body = await response.json(); detail = body.detail || body.message || '' } catch (_) { } throw Error('Erreur serveur (' + response.status + ')' + (detail ? ' : ' + detail : '')) } const reader = response.body.getReader(), decoder = new TextDecoder(), buffer = []; let doneData = null, pending = ''; while (true) { const part = await reader.read(); if (part.done) break; pending += decoder.decode(part.value, { stream: true }); const events = pending.split('\n\n'); pending = events.pop(); events.forEach(event => { const dataLine = event.split('\n').find(line => line.startsWith('data: ')); if (!dataLine) return; const data = JSON.parse(dataLine.slice(6)); if (event.includes('event: token')) { buffer.push(data.text); const box = wait.querySelector('.answer'); box.className = 'answer'; box.innerText = buffer.join(''); scroll() } else if (event.includes('event: done')) doneData = data }) } if (!doneData) throw Error('Réponse SSE incomplète'); sessionStorage.setItem('rag_thread_id', doneData.thread_id); wait.replaceWith(answer(doneData)); const route = String(doneData.route || 'vector').toLowerCase(); routeStatus.innerText = routes[route] || route; scroll() } catch (error) { const box = wait.querySelector('.answer'); box.className = 'answer error'; box.innerText = error.name === 'AbortError' ? 'La requête a expiré. Réessayez dans quelques instants.' : (error.message || 'Impossible de contacter le serveur.') } finally { clearTimeout(timer); submit.disabled = false; input.focus() } }
+    form.addEventListener('submit', e => { e.preventDefault(); const q = input.value.trim(); if (q) ask(q) }); input.addEventListener('input', grow); input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit() } }); document.querySelectorAll('.suggestion').forEach(b => b.addEventListener('click', () => { input.value = b.innerText; grow(); input.focus() }));
+  </script>
+</body>
+
+</html>

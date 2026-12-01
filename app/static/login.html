@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion</title>
+    <link rel="stylesheet" href="/static/theme.css">
+    <style>
+        :root {
+            --bg: #0a1220;
+            --panel: #111c2e;
+            --panel-2: #17263d;
+            --text: #edf3ff;
+            --muted: #9cb3d8;
+            --accent: #58a6ff;
+            --accent-2: #7ce0a3;
+            --danger: #f05c5c;
+            --shadow: rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font: 14px/1.5 Inter, Segoe UI, sans-serif;
+            background: radial-gradient(circle at top, #123156, var(--bg) 55%);
+            color: var(--text);
+        }
+
+        .card {
+            width: min(92vw, 420px);
+            padding: 28px 26px;
+            border-radius: 18px;
+            background: rgba(17, 28, 46, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 22px 45px var(--shadow);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+            letter-spacing: -0.04em;
+        }
+
+        .subtitle {
+            margin: 0 0 20px;
+            color: var(--muted);
+        }
+
+        form {
+            display: grid;
+            gap: 16px;
+        }
+
+        label {
+            display: grid;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            background: var(--panel-2);
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 6px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #05101a;
+            font-weight: 800;
+            padding: 13px 16px;
+            cursor: pointer;
+        }
+
+        .message {
+            min-height: 18px;
+            color: var(--danger);
+            font-size: 13px;
+            display: none;
+        }
+
+        .footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(124, 224, 163, 0.12);
+            color: var(--accent-2);
+            font-size: 11px;
+            border: 1px solid rgba(124, 224, 163, 0.18);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <h1>Connexion</h1>
+        <p class="subtitle">Accès à l’assistant ou à l’administration</p>
+        <form method="post" action="/login">
+            <label>
+                Nom d’utilisateur
+                <input name="username" type="text" autocomplete="username" required>
+            </label>
+            <label>
+                Mot de passe
+                <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit">Se connecter</button>
+            <div id="message" class="message"></div>
+        </form>
+        <div class="footer">
+            <span>Accès réservé aux utilisateurs autorisés.</span>
+            <span class="badge">Environnement interne</span>
+        </div>
+    </main>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const next = params.get('next');
+        const form = document.querySelector('form');
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const data = new FormData(form);
+            const resp = await fetch('/login', { method: 'POST', body: data, redirect: 'follow' });
+            if (!resp.ok) {
+                document.getElementById('message').style.display = 'block';
+                document.getElementById('message').textContent = 'Identifiants invalides';
+                return;
+            }
+            const finalPath = new URL(resp.url, window.location.origin).pathname;
+            window.location.href = finalPath || next || '/chat';
+        });
+    </script>
+</body>
+
+</html>

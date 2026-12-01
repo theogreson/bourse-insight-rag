@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1250" viewBox="0 0 1500 1250"
+    role="img" aria-labelledby="title desc">
+    <title id="title">Architecture globale de l'agent RAG de la Bourse de Casablanca</title>
+    <desc id="desc">Organigramme par couches : acteurs, interfaces, API FastAPI, orchestration
+        LangGraph, retrieval hybride, stockage Qdrant Neo4j Redis et fournisseurs LLM.</desc>
+    <defs>
+        <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#f8fbff" />
+            <stop offset="1" stop-color="#edf5f7" />
+        </linearGradient>
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#193b5a" flood-opacity=".12" />
+        </filter>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#46728d" />
+        </marker>
+        <style>
+      .title,.section,.h,.p,.small{font-family:Arial,Helvetica,sans-serif}.title{font-size:38px;font-weight:700;fill:#102a43}.subtitle{font:18px Arial,Helvetica,sans-serif;fill:#486581}.section{font-size:15px;font-weight:700;letter-spacing:1.5px;fill:#247ba0}.panel{fill:#ffffffaa;stroke:#bed3e0;stroke-width:2;rx:18}.box{fill:#fff;stroke:#b5cfdf;stroke-width:2;rx:12;filter:url(#shadow)}.blue{fill:#e8f2ff;stroke:#3b82c4}.teal{fill:#e5f8f4;stroke:#159b8d}.gold{fill:#fff5db;stroke:#d99517}.navy{fill:#eaf0fb;stroke:#345b8c}.h{font-size:20px;font-weight:700;fill:#102a43}.p{font-size:15px;fill:#486581}.small{font-size:13px;fill:#526d82}.line{fill:none;stroke:#46728d;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#159b8d;stroke-width:3;stroke-dasharray:8 7;marker-end:url(#arrow)}
+    </style>
+    </defs>
+    <rect width="1500" height="1250" fill="url(#bg)" />
+    <text x="70" y="65" class="title">Architecture globale — Enterprise RAG Agent</text>
+    <text x="70" y="98" class="subtitle">Bourse de Casablanca · de l'ingestion documentaire à la
+        réponse sourcée</text>
+
+    <text x="70" y="150" class="section">1. ACTEURS ET INTERFACES</text>
+    <rect x="70" y="175" width="1360" height="155" class="panel" />
+    <rect x="110" y="200" width="260" height="105" class="box blue" />
+    <text x="240" y="240" text-anchor="middle" class="h">Collaborateur</text>
+    <text x="240" y="268" text-anchor="middle" class="p">Questions, sources, résumés</text>
+    <rect x="440" y="200" width="260" height="105" class="box blue" />
+    <text x="570" y="240" text-anchor="middle" class="h">Administrateur</text>
+    <text x="570" y="268" text-anchor="middle" class="p">Upload, statistiques, reindex</text>
+    <rect x="770" y="200" width="300" height="105" class="box teal" />
+    <text x="920" y="240" text-anchor="middle" class="h">Pages statiques</text>
+    <text x="920" y="268" text-anchor="middle" class="p">Login · chat · dashboard</text>
+    <rect x="1140" y="200" width="240" height="105" class="box navy" />
+    <text x="1260" y="240" text-anchor="middle" class="h">FastAPI</text>
+    <text x="1260" y="268" text-anchor="middle" class="p">JSON · SSE · auth</text>
+    <path d="M370 252H770" class="line" />
+    <path d="M700 252H770" class="line" />
+    <path d="M1070 252H1140" class="line" />
+
+    <text x="70" y="385" class="section">2. INTELLIGENCE APPLICATIVE</text>
+    <rect x="70" y="410" width="1360" height="245" class="panel" />
+    <rect x="120" y="460" width="310" height="125" class="box teal" />
+    <text x="275" y="500" text-anchor="middle" class="h">Mémoire conversationnelle</text>
+    <text x="275" y="530" text-anchor="middle" class="p">Redis ou fallback local</text>
+    <text x="275" y="555" text-anchor="middle" class="small">thread_id · résumé · reformulation</text>
+    <rect x="500" y="445" width="370" height="155" class="box navy" />
+    <text x="685" y="487" text-anchor="middle" class="h">LangGraph</text>
+    <text x="685" y="517" text-anchor="middle" class="p">historique → classification</text>
+    <text x="685" y="543" text-anchor="middle" class="p">retrieval → génération</text>
+    <text x="685" y="569" text-anchor="middle" class="small">route VECTOR ou HYBRID</text>
+    <rect x="940" y="460" width="210" height="125" class="box teal" />
+    <text x="1045" y="500" text-anchor="middle" class="h">Retrieval hybride</text>
+    <text x="1045" y="530" text-anchor="middle" class="p">Qdrant + BM25</text>
+    <text x="1045" y="555" text-anchor="middle" class="small">Cross-Encoder</text>
+    <rect x="1200" y="460" width="180" height="125" class="box gold" />
+    <text x="1290" y="500" text-anchor="middle" class="h">LLM</text>
+    <text x="1290" y="530" text-anchor="middle" class="p">réponse</text>
+    <text x="1290" y="555" text-anchor="middle" class="small">citations vérifiées</text>
+    <path d="M430 522H500" class="line" />
+    <path d="M870 522H940" class="line" />
+    <path d="M1150 522H1200" class="line" />
+
+    <text x="70" y="710" class="section">3. CONNAISSANCE ET SERVICES</text>
+    <rect x="70" y="735" width="1360" height="250" class="panel" />
+    <rect x="110" y="790" width="300" height="125" class="box blue" />
+    <text x="260" y="830" text-anchor="middle" class="h">Documents</text>
+    <text x="260" y="860" text-anchor="middle" class="p">PDF · DOCX · XLSX · images</text>
+    <text x="260" y="885" text-anchor="middle" class="small">parsing · OCR · chunking</text>
+    <rect x="480" y="790" width="290" height="125" class="box navy" />
+    <text x="625" y="830" text-anchor="middle" class="h">Qdrant</text>
+    <text x="625" y="860" text-anchor="middle" class="p">chunks + embeddings</text>
+    <text x="625" y="885" text-anchor="middle" class="small">recherche sémantique</text>
+    <rect x="840" y="790" width="260" height="125" class="box gold" />
+    <text x="970" y="830" text-anchor="middle" class="h">Neo4j</text>
+    <text x="970" y="860" text-anchor="middle" class="p">entités + relations</text>
+    <text x="970" y="885" text-anchor="middle" class="small">questions relationnelles</text>
+    <rect x="1170" y="790" width="210" height="125" class="box teal" />
+    <text x="1275" y="830" text-anchor="middle" class="h">Providers LLM</text>
+    <text x="1275" y="860" text-anchor="middle" class="p">Groq · OpenAI</text>
+    <text x="1275" y="885" text-anchor="middle" class="small">Anthropic · Ollama</text>
+    <path d="M260 790V660" class="dash" />
+    <path d="M625 790V660" class="line" />
+    <path d="M970 790V660" class="dash" />
+    <path d="M1275 790V585" class="line" />
+
+    <rect x="220" y="1040" width="1060" height="115" rx="18" fill="#102a43" />
+    <text x="750" y="1080" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="24" font-weight="700" fill="#fff">Principe de conception</text>
+    <text x="750" y="1115" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="17" fill="#d9eaf7">Chaque réponse combine recherche, orchestration et génération
+        contrôlée.</text>
+    <text x="750" y="1140" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="17" fill="#d9eaf7">Une panne de Neo4j ou Redis ne bloque pas la recherche
+        documentaire.</text>
+</svg>

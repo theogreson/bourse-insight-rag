@@ -1,0 +1,45 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-dotenv==1.0.1
+
+# Vector DB
+qdrant-client==1.11.1
+
+# Recherche hybride (BM25 lexical, en complément du vectoriel)
+rank_bm25==0.2.2
+
+# Embeddings (local, gratuit, pas besoin de clé API pour cette étape)
+sentence-transformers==3.1.1
+
+# Parsing de documents
+pymupdf==1.24.10        # PDF
+python-docx==1.1.2      # Word
+openpyxl==3.1.5         # Excel
+pandas==2.2.3
+
+# OCR (nécessite aussi Tesseract installé au niveau système, voir README)
+pytesseract==0.3.13
+pillow==10.4.0
+
+# LLM (les trois SDK sont installés, on choisit via .env quel provider utiliser)
+# Groq utilise le SDK openai (endpoint compatible OpenAI) -> pas de dépendance en plus
+ollama==0.3.3
+anthropic==0.34.2
+openai==1.51.0
+
+# Knowledge Graph
+neo4j==5.24.0
+
+# Orchestration
+langgraph==0.2.34
+langchain-core==0.3.10
+redis==5.0.8
+ragas==0.2.15
+langchain-openai==0.2.8
+
+python-multipart==0.0.12
+
+# Tests
+pytest==8.3.3

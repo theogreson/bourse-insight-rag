@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="760" viewBox="0 0 1300 760" role="img"
+    aria-labelledby="title desc">
+    <title id="title">UML-style knowledge graph model</title>
+    <desc id="desc">Neo4j graph model with Document, Person, Department and Topic entities and
+        validated relations.</desc>
+    <defs>
+        <linearGradient id="bg" x1="0" x2="1">
+            <stop stop-color="#f7fafc" />
+            <stop offset="1" stop-color="#eaf2f6" />
+        </linearGradient>
+        <filter id="shadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#16324a" flood-opacity=".14" />
+        </filter>
+        <marker id="a" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
+            <path d="M0 0L11 5.5L0 11Z" fill="#365b73" />
+        </marker>
+        <style>.t,.s,.st,.h,.p,.n{font-family:Arial,Helvetica,sans-serif}.t{font-size:34px;font-weight:700;fill:#102a43}.s{font-size:15px;font-weight:700;letter-spacing:1.2px;fill:#1f5d7a}.st{font-size:12px;font-style:italic;fill:#517087}.h{font-size:19px;font-weight:700;fill:#102a43}.p{font-size:14px;fill:#486581}.n{font-size:13px;fill:#526d82}.entity{fill:#fff;stroke:#3b82c4;stroke-width:2;rx:10;filter:url(#shadow)}.person{fill:#e4f6f2;stroke:#159b8d}.topic{fill:#fff3d6;stroke:#d99517}.rel{fill:none;stroke:#365b73;stroke-width:2.5;marker-end:url(#a)}.label{font:13px Arial,Helvetica,sans-serif;font-weight:700;fill:#31586f}.package{fill:#ffffff66;stroke:#8fb4c9;stroke-width:2;stroke-dasharray:8 5;rx:14}</style>
+    </defs>
+    <rect width="1300" height="760" fill="url(#bg)" />
+    <text x="55" y="55" class="t">Modèle du graphe de connaissances — Neo4j</text>
+    <text x="55" y="84" class="s">&lt;&lt;entity&gt;&gt; NŒUDS · &lt;&lt;relationship&gt;&gt;
+        RELATIONS VALIDÉES</text>
+    <rect x="55" y="125" width="1190" height="465" class="package" />
+    <text x="78" y="153" class="s">&lt;&lt;database model&gt;&gt; KNOWLEDGE GRAPH</text>
+    <rect x="490" y="190" width="320" height="115" class="entity" />
+    <text x="650" y="223" text-anchor="middle" class="st">&lt;&lt;Document&gt;&gt;</text>
+    <text x="650" y="250" text-anchor="middle" class="h">Document</text>
+    <text x="650" y="277" text-anchor="middle" class="p">name : unique</text>
+    <rect x="120" y="400" width="260" height="115" class="entity person" />
+    <text x="250" y="433" text-anchor="middle" class="st">&lt;&lt;Person&gt;&gt;</text>
+    <text x="250" y="460" text-anchor="middle" class="h">Person</text>
+    <text x="250" y="487" text-anchor="middle" class="p">name : unique</text>
+    <rect x="520" y="400" width="260" height="115" class="entity" />
+    <text x="650" y="433" text-anchor="middle" class="st">&lt;&lt;Department&gt;&gt;</text>
+    <text x="650" y="460" text-anchor="middle" class="h">Department</text>
+    <text x="650" y="487" text-anchor="middle" class="p">name : unique</text>
+    <rect x="920" y="400" width="260" height="115" class="entity topic" />
+    <text x="1050" y="433" text-anchor="middle" class="st">&lt;&lt;Topic&gt;&gt;</text>
+    <text x="1050" y="460" text-anchor="middle" class="h">Topic</text>
+    <text x="1050" y="487" text-anchor="middle" class="p">name : unique</text>
+    <path d="M555 305L310 400" class="rel" />
+    <text x="375" y="344" class="label">WRITTEN_BY</text>
+    <path d="M745 305L990 400" class="rel" />
+    <text x="855" y="344" class="label">MENTIONS</text>
+    <path d="M380 458H520" class="rel" />
+    <text x="405" y="438" class="label">WORKS_IN</text>
+    <path d="M380 485H920" class="rel" />
+    <text x="610" y="478" class="label">EXPERT_ON</text>
+    <path d="M780 458H920" class="rel" />
+    <text x="810" y="438" class="label">MANAGES</text>
+    <rect x="90" y="635" width="1120" height="65" rx="12" fill="#102a43" />
+    <text x="650" y="663" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="17" fill="#d9eaf7">Extraction LLM → whitelist validation → MERGE Cypher → Neo4j</text>
+    <text x="650" y="686" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="14" fill="#d9eaf7">Les relations enrichissent les questions HYBRID sans remplacer
+        les sources documentaires.</text>
+</svg>

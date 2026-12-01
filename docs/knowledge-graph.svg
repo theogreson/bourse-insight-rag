@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img"
+    aria-labelledby="title desc">
+    <title id="title">Graphe de connaissances de l'agent documentaire</title>
+    <desc id="desc">Document, personne, département et sujet reliés par les relations extraites et
+        validées.</desc>
+    <defs>
+        <linearGradient id="bg" x1="0" x2="1">
+            <stop stop-color="#f8fbff" />
+            <stop offset="1" stop-color="#edf5f7" />
+        </linearGradient>
+        <filter id="shadow">
+            <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#193b5a" flood-opacity=".12" />
+        </filter>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#46728d" />
+        </marker>
+        <style>.title,.subtitle,.h,.p,.rel{font-family:Arial,Helvetica,sans-serif}.title{font-size:34px;font-weight:700;fill:#102a43}.subtitle{font-size:16px;fill:#486581}.node{fill:#fff;stroke:#b5cfdf;stroke-width:2;rx:12;filter:url(#shadow)}.doc{fill:#e8f2ff;stroke:#3b82c4}.person{fill:#e5f8f4;stroke:#159b8d}.topic{fill:#fff5db;stroke:#d99517}.dept{fill:#eaf0fb;stroke:#345b8c}.h{font-size:20px;font-weight:700;fill:#102a43}.p{font-size:15px;fill:#486581}.rel{font-size:15px;font-weight:700;fill:#247ba0}.line{stroke:#46728d;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+    </defs>
+    <rect width="1100" height="620" fill="url(#bg)" />
+    <text x="55" y="58" class="title">Graphe de connaissances</text>
+    <text x="55" y="90" class="subtitle">Relations extraites par le LLM puis contrôlées avant
+        insertion dans Neo4j</text>
+    <rect x="390" y="155" width="320" height="115" class="node doc" />
+    <text x="550" y="198" text-anchor="middle" class="h">Document</text>
+    <text x="550" y="228" text-anchor="middle" class="p">source indexée</text>
+    <rect x="100" y="360" width="280" height="115" class="node person" />
+    <text x="240" y="403" text-anchor="middle" class="h">Person</text>
+    <text x="240" y="433" text-anchor="middle" class="p">auteur ou expert</text>
+    <rect x="410" y="360" width="280" height="115" class="node dept" />
+    <text x="550" y="403" text-anchor="middle" class="h">Department</text>
+    <text x="550" y="433" text-anchor="middle" class="p">unité organisationnelle</text>
+    <rect x="720" y="360" width="280" height="115" class="node topic" />
+    <text x="860" y="403" text-anchor="middle" class="h">Topic</text>
+    <text x="860" y="433" text-anchor="middle" class="p">thème ou domaine</text>
+    <path d="M465 270L300 360" class="line" />
+    <text x="360" y="315" class="rel">WRITTEN_BY</text>
+    <path d="M635 270L820 360" class="line" />
+    <text x="720" y="315" class="rel">MENTIONS</text>
+    <path d="M380 418H410" class="line" />
+    <text x="385" y="395" class="rel">WORKS_IN</text>
+    <path d="M380 390L720 390" class="line" />
+    <text x="510" y="382" class="rel">EXPERT_ON</text>
+    <path d="M690 445L720 445" class="line" />
+    <text x="650" y="475" class="rel">MANAGES</text>
+    <rect x="170" y="530" width="760" height="54" rx="14" fill="#102a43" />
+    <text x="550" y="564" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
+        font-size="16" fill="#d9eaf7">Les labels et relations sont limités par une liste blanche
+        avant l'écriture Cypher.</text>
+</svg>
